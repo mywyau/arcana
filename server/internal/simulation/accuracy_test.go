@@ -143,3 +143,50 @@ func TestEnemyDefenceMitigatesDamageWithoutChangingEvasion(t *testing.T) {
 		t.Fatalf("stab reduction %.3f <= slash reduction %.3f", stabReduction, slashReduction)
 	}
 }
+
+func TestLevelFiveMeleeAccuracyAgainstWorldTargets(t *testing.T) {
+	combat := newCombatState()
+	player := &playerState{skills: newDefaultSkills(), equippedWeapon: WeaponSword, combatStyle: CombatStyleStab}
+	player.skills[SkillAttack] = SkillExperienceForLevel(5)
+	for _, tc := range []struct {
+		id       string
+		min, max float64
+	}{
+		{cowTargetID, .55, .65},
+		{hillWardenTargetID, .45, .55},
+		{riftTyrantTargetID, .15, .22},
+		{rangedTyrantTargetID, .17, .24},
+		{mageTyrantTargetID, .10, .17},
+	} {
+		target := combat.targets[tc.id]
+		player.equippedArmour = nil
+		sword := combatMatchup(player, target).PlayerHitChance
+		player.equippedArmour = map[ArmourSlot]string{ArmourSlotLeftHand: ItemIronDirk}
+		withDirk := combatMatchup(player, target).PlayerHitChance
+		if sword < tc.min || sword > tc.max || withDirk-sword < .015 {
+			t.Errorf("%s: sword %.1f%%, with dirk %.1f%%; want base %.0f–%.0f%% and at least 1.5 points from dirk", tc.id, 100*sword, 100*withDirk, 100*tc.min, 100*tc.max)
+		}
+	}
+}
+
+func TestRangedAndSpellAccuracyUseMatchingGearAndDefence(t *testing.T) {
+	player := &playerState{skills: newDefaultSkills(), equippedWeapon: WeaponBow, combatStyle: CombatStyleAccurate}
+	weapon, _ := equippedWeaponDefinitionForStyle(player)
+	spell, _ := spellDefinition(SpellWindBolt)
+	target := &TargetSnapshot{Defence: DefenceBonuses{Ranged: 60}}
+	bow := targetHitChance(player, target, weapon)
+	magic := targetSpellHitChance(player, target, spell)
+	player.equippedArmour = map[ArmourSlot]string{ArmourSlotNeck: ItemAmuletHawk}
+	if targetHitChance(player, target, weapon) <= bow || targetSpellHitChance(player, target, spell) != magic {
+		t.Fatal("ranged amulet should improve only bow accuracy")
+	}
+	player.equippedArmour[ArmourSlotNeck] = ItemAmuletEmbers
+	if targetSpellHitChance(player, target, spell) <= magic || targetHitChance(player, target, weapon) != bow {
+		t.Fatal("magic amulet should improve only spell accuracy")
+	}
+	player.equippedArmour = nil
+	target.Defence = DefenceBonuses{Magic: 60}
+	if targetHitChance(player, target, weapon) <= bow || targetSpellHitChance(player, target, spell) >= magic {
+		t.Fatal("swapping ranged defence for magic defence should favour the bow")
+	}
+}

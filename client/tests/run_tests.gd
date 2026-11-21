@@ -753,7 +753,7 @@ func _test_xp_tracker_supports_overlapping_drops() -> void:
 	var total_font_size: int = tracker.total_label.get_theme_font_size("font_size")
 	var gain_font_size: int = tracker.gain_label.get_theme_font_size("font_size")
 	var icon_size: Vector2 = tracker.skill_icon.custom_minimum_size
-	_check(tracker is PanelContainer, "XP tracker has its own HUD background panel")
+	_check(tracker.size.y <= 40 and tracker.size.x <= 160, "XP background fits a single counter row")
 	_check(
 		gain_font_size < total_font_size and icon_size.x < float(total_font_size),
 		"XP gain text and icon are smaller than the persistent total XP counter",
@@ -762,6 +762,7 @@ func _test_xp_tracker_supports_overlapping_drops() -> void:
 	tracker.show_gain("Strength", null, 9, 84)
 	var drops := tracker.get_node("DropLayer").get_children()
 	_check(drops.size() == 2, "XP tracker keeps overlapping XP drops visible")
+	_check(drops[0].global_position.y >= tracker.get_global_rect().end.y, "XP drops appear below the counter background")
 	_check(tracker.total_label.text == "84 XP", "XP tracker shows a compact value-first skill total")
 	_check(tracker.total_skill_icon.tooltip_text == "Strength", "XP tracker identifies the total with its skill icon")
 	_check((drops[0].get_node("Gain") as Label).text == "+12 XP", "XP drop keeps its own gained amount")

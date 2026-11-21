@@ -1,11 +1,11 @@
 class_name XPTracker
 extends PanelContainer
 
-@onready var total_label: Label = $Margin/VBox/TotalRow/Total
-@onready var total_skill_icon: TextureRect = $Margin/VBox/TotalRow/Icon
-@onready var gain_row: HBoxContainer = $Margin/VBox/GainRow
-@onready var gain_label: Label = $Margin/VBox/GainRow/Gain
-@onready var skill_icon: TextureRect = $Margin/VBox/GainRow/Icon
+@onready var total_label: Label = $Margin/TotalRow/Total
+@onready var total_skill_icon: TextureRect = $Margin/TotalRow/Icon
+@onready var gain_row: HBoxContainer = $GainRow
+@onready var gain_label: Label = $GainRow/Gain
+@onready var skill_icon: TextureRect = $GainRow/Icon
 @onready var drop_layer: Control = $DropLayer
 
 var _active_drops: Array[Control] = []
@@ -26,10 +26,11 @@ func show_gain(skill_name: String, icon: Texture2D, gained_xp: int, total_xp: in
 	var drop_icon := drop.get_node("Icon") as TextureRect
 	drop_label.text = "+%d XP" % gained_xp
 	drop_icon.texture = icon
-	drop_icon.tooltip_text = skill_name
+	drop_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var stack_offset: float = float(mini(_active_drops.size(), 5)) * 9.0
-	var start_y: float = 68.0 + stack_offset
+	var end_y: float = size.y
+	var start_y: float = end_y + 48.0 + stack_offset
 	drop.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	drop.offset_left = -150.0
 	drop.offset_right = -12.0
@@ -38,7 +39,7 @@ func show_gain(skill_name: String, icon: Texture2D, gained_xp: int, total_xp: in
 	_active_drops.append(drop)
 
 	var rise := create_tween()
-	rise.tween_property(drop, "position:y", start_y - 48.0, 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	rise.tween_property(drop, "position:y", end_y, 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	var fade := create_tween()
 	fade.tween_interval(0.8)
 	fade.tween_property(drop, "modulate:a", 0.0, 0.7)

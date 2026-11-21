@@ -321,26 +321,6 @@ const RUNE_ITEMS: Dictionary = {
 	"nature_rune": true, "aether_rune": true, "spirit_rune": true,
 	"vital_rune": true,
 }
-const ITEM_COMBAT_BONUSES: Dictionary = {
-	"iron_dirk": "+3 melee accuracy • +2 melee strength",
-	"amulet_ferocity": "+5 melee accuracy • +5 melee strength",
-	"hide_buckler": "+4 ranged defence", "silver_focus": "+4 magic accuracy",
-	"amulet_hawk": "+5 ranged accuracy • +5 ranged strength",
-	"amulet_embers": "+5 magic accuracy • +5 magic strength",
-	"amulet_fury": "+2 accuracy • +2 strength for melee, ranged, and magic",
-	"diamond_amulet": "+2 accuracy • +2 strength for melee, ranged, and magic",
-	"ruby_ring": "+2 melee strength", "emerald_ring": "+2 ranged strength",
-	"sapphire_ring": "+2 magic strength", "diamond_ring": "+1 accuracy and strength for all styles",
-	"ring_of_might": "+5 melee accuracy • +5 melee strength",
-	"ring_of_marksmanship": "+5 ranged accuracy • +5 ranged strength",
-	"ring_of_sorcery": "+5 magic accuracy • +5 magic strength",
-	"tyrants_ring": "+100 melee strength",
-	"ranged_tyrants_ring": "+100 ranged strength",
-	"mage_tyrants_ring": "+100 magic strength",
-	"vanguard_cape": "+3 melee accuracy • +2 melee strength",
-	"wayfarer_cape": "+3 ranged accuracy",
-	"arcanist_cape": "+3 magic accuracy • +2 magic strength",
-}
 const EQUIPMENT_REQUIREMENTS: Dictionary = {
 	"iron_dirk": "Attack level 5",
 	"dagger": "Attack level 1", "iron_dagger": "Attack level 5", "steel_dagger": "Attack level 10", "mithril_dagger": "Attack level 15", "adamantite_dagger": "Attack level 20",
@@ -6311,8 +6291,6 @@ func _update_equipment_hud() -> void:
 			slot_panel.tooltip_text = "Rune Pouch • %d/%d types stored • %d/%d slots unlocked • left-click to open" % [
 				_rune_pouch_items.size(), _rune_pouch_unlocked, _rune_pouch_unlocked, _rune_pouch_capacity,
 			]
-		elif ITEM_COMBAT_BONUSES.has(item_id):
-			slot_panel.tooltip_text += " • %s" % str(ITEM_COMBAT_BONUSES[item_id])
 		if EQUIPMENT_REQUIREMENTS.has(item_id):
 			slot_panel.tooltip_text += " • requires %s" % str(EQUIPMENT_REQUIREMENTS[item_id])
 		if unequip_pending:
@@ -7120,8 +7098,6 @@ func _update_inventory_hud() -> void:
 			str(ITEM_DISPLAY_NAMES.get(item_id, item_id.capitalize())), reinforcement_text,
 			quantity_text, status_text, slot + 1, interaction_text,
 		]
-		if ITEM_COMBAT_BONUSES.has(item_id):
-			tooltip += " • %s" % str(ITEM_COMBAT_BONUSES[item_id])
 		if EQUIPMENT_REQUIREMENTS.has(item_id):
 			tooltip += " • requires %s" % str(EQUIPMENT_REQUIREMENTS[item_id])
 		presentations[slot] = {

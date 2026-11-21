@@ -48,7 +48,7 @@ func spellDefinitionForStyle(player *playerState, spell SpellDefinition) SpellDe
 	return spell
 }
 
-func spellAccuracyScore(player *playerState, spell SpellDefinition) int {
+func spellAccuracyParts(player *playerState, spell SpellDefinition) (skillAndSpell, gear int) {
 	level := 1
 	focusAccuracy := 0
 	if player != nil {
@@ -58,7 +58,12 @@ func spellAccuracyScore(player *playerState, spell SpellDefinition) int {
 		}
 		focusAccuracy += equippedOffenceBonusesForPlayer(player).MagicAccuracy
 	}
-	return level + spell.AccuracyBonus + focusAccuracy
+	return level + spell.AccuracyBonus, focusAccuracy
+}
+
+func spellAccuracyScore(player *playerState, spell SpellDefinition) int {
+	skill, gear := spellAccuracyParts(player, spell)
+	return skill + gear
 }
 
 func targetSpellDodgeChance(player *playerState, target *TargetSnapshot, spell SpellDefinition) float64 {
@@ -69,15 +74,13 @@ func targetSpellDodgeChance(player *playerState, target *TargetSnapshot, spell S
 	)
 }
 
-func targetSpellAccuracyChance(player *playerState, spell SpellDefinition) float64 {
-	return min(
-		maximumAccuracyChance,
-		calculatedAccuracyChance(spellAccuracyScore(player, spell))+prayerSpellHitChanceBonus(player),
-	)
+func targetSpellAccuracyChance(player *playerState, target *TargetSnapshot, spell SpellDefinition) float64 {
+	skill, gear := spellAccuracyParts(player, spell)
+	return offensiveAccuracyChance(skill, gear, target, DamageTypeMagic, prayerSpellHitChanceBonus(player))
 }
 
 func targetSpellHitChance(player *playerState, target *TargetSnapshot, spell SpellDefinition) float64 {
-	return targetSpellAccuracyChance(player, spell) * (1 - targetSpellDodgeChance(player, target, spell))
+	return targetSpellAccuracyChance(player, target, spell) * (1 - targetSpellDodgeChance(player, target, spell))
 }
 
 func spellPoweredDamage(player *playerState, spell SpellDefinition) float64 {

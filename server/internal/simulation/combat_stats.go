@@ -124,7 +124,7 @@ func playerAttackMatchup(attacker, defender *playerState) (float64, int, int, fl
 		return 0, 0, 0, 0
 	}
 	accuracyScore := playerAccuracyScore(attacker, weapon)
-	hitChance := targetAccuracyChance(attacker, weapon) * (1 - playerDodgeChance(accuracyScore, defender))
+	hitChance := targetAccuracyChance(attacker, nil, weapon) * (1 - playerDodgeChance(accuracyScore, defender))
 	poweredDamage := weaponPoweredDamageWithAmmunition(attacker, weapon, ammunitionStrengthForPlayer(attacker, weapon))
 	variance := weapon.DamageVariance
 	attackRange := weapon.Range
@@ -137,7 +137,7 @@ func playerAttackMatchup(attacker, defender *playerState) (float64, int, int, fl
 		!statusCurrentlyBlocks(attacker, statusActionCast) {
 		spell = spellDefinitionForStyle(attacker, spell)
 		accuracyScore = spellAccuracyScore(attacker, spell)
-		hitChance = targetSpellAccuracyChance(attacker, spell) * (1 - playerDodgeChance(accuracyScore, defender))
+		hitChance = targetSpellAccuracyChance(attacker, nil, spell) * (1 - playerDodgeChance(accuracyScore, defender))
 		poweredDamage = spellPoweredDamage(attacker, spell)
 		variance = spell.DamageVariance
 		attackRange = spell.Range

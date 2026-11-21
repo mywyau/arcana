@@ -25,7 +25,7 @@ func weaponAccuracySkill(weapon WeaponDefinition) SkillID {
 	return SkillAttack
 }
 
-func playerAccuracyScore(player *playerState, weapon WeaponDefinition) int {
+func weaponAccuracyParts(player *playerState, weapon WeaponDefinition) (skillAndStyle, gear int) {
 	level := 1
 	style := CombatStyleID("")
 	if player != nil {
@@ -33,7 +33,12 @@ func playerAccuracyScore(player *playerState, weapon WeaponDefinition) int {
 		style = player.combatStyle
 	}
 	equipmentAccuracy, _ := equipmentOffenceForWeapon(player, weapon)
-	return level + weapon.AccuracyBonus + equipmentAccuracy + combatStyleAccuracyBonus(style)
+	return level + combatStyleAccuracyBonus(style), weapon.AccuracyBonus + equipmentAccuracy
+}
+
+func playerAccuracyScore(player *playerState, weapon WeaponDefinition) int {
+	skill, gear := weaponAccuracyParts(player, weapon)
+	return skill + gear
 }
 
 func playerEvasionScore(player *playerState) int {
@@ -78,9 +83,26 @@ func calculatedDodgeChance(accuracyScore, evasionScore int, dodgeBonus float64) 
 	return max(minimumDodgeChance, min(chance, maximumDodgeChance))
 }
 
-func targetAccuracyChance(player *playerState, weapon WeaponDefinition) float64 {
-	chance := calculatedAccuracyChance(playerAccuracyScore(player, weapon)) + prayerHitChanceBonus(player, weapon)
-	return min(maximumAccuracyChance, chance)
+// NPC hit rolls weigh gear twice and oppose the attack with the matching defence.
+// PvP uses the existing player accuracy curve and resolves defender dodge separately.
+func offensiveAccuracyChance(skill, gear int, target *TargetSnapshot, damageType DamageType, prayerBonus float64) float64 {
+	if target == nil {
+		return min(maximumAccuracyChance, calculatedAccuracyChance(skill+gear)+prayerBonus)
+	}
+	attack := 12 + float64(max(0, skill+2*gear))
+	defence := 22 + 1.25*float64(max(0, defenceBonusForDamageType(target.Defence, damageType)))
+	return min(maximumAccuracyChance, attack/(attack+defence)+prayerBonus)
+}
+
+func targetAccuracyChance(player *playerState, target *TargetSnapshot, weapon WeaponDefinition) float64 {
+	skill, gear := weaponAccuracyParts(player, weapon)
+	damageType := DamageTypeCrush
+	if player != nil && target != nil {
+		if typed, ok := weaponDamageTypeForStyle(weapon, player.combatStyle); ok {
+			damageType = typed
+		}
+	}
+	return offensiveAccuracyChance(skill, gear, target, damageType, prayerHitChanceBonus(player, weapon))
 }
 
 func targetDodgeChance(player *playerState, target *TargetSnapshot, weapon WeaponDefinition) float64 {
@@ -92,7 +114,7 @@ func targetDodgeChance(player *playerState, target *TargetSnapshot, weapon Weapo
 }
 
 func targetHitChance(player *playerState, target *TargetSnapshot, weapon WeaponDefinition) float64 {
-	return targetAccuracyChance(player, weapon) * (1 - targetDodgeChance(player, target, weapon))
+	return targetAccuracyChance(player, target, weapon) * (1 - targetDodgeChance(player, target, weapon))
 }
 
 func targetEvasion(target *TargetSnapshot) int {

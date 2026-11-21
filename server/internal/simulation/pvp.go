@@ -87,10 +87,10 @@ func (w *World) resolvePlayerAutoAttack(attacker, defender *playerState) {
 
 	attacker.lastActionPulse = w.combat.pulse
 	attacker.nextAttackPulse = w.combat.pulse + attackInterval
-	accuracyChance := targetAccuracyChance(attacker, weapon)
+	accuracyChance := targetAccuracyChance(attacker, nil, weapon)
 	attackerAccuracy := playerAccuracyScore(attacker, weapon)
 	if castingSpell {
-		accuracyChance = targetSpellAccuracyChance(attacker, spell)
+		accuracyChance = targetSpellAccuracyChance(attacker, nil, spell)
 		attackerAccuracy = spellAccuracyScore(attacker, spell)
 	}
 	dodgeChance := playerDodgeChance(attackerAccuracy, defender)

@@ -1373,10 +1373,10 @@ func (w *World) resolveAutoAttacks() {
 		}
 		player.lastActionPulse = w.combat.pulse
 		player.nextAttackPulse = w.combat.pulse + attackInterval
-		accuracyChance := targetAccuracyChance(player, weapon)
+		accuracyChance := targetAccuracyChance(player, target, weapon)
 		dodgeChance := targetDodgeChance(player, target, weapon)
 		if castingSpell {
-			accuracyChance = targetSpellAccuracyChance(player, spell)
+			accuracyChance = targetSpellAccuracyChance(player, target, spell)
 			dodgeChance = targetSpellDodgeChance(player, target, spell)
 		}
 		castSpellID := SpellID("")

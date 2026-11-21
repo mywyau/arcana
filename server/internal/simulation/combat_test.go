@@ -240,7 +240,8 @@ func TestEngagedSwordAutoAttacksOnWeaponCadence(t *testing.T) {
 }
 
 func TestEnemyDefenceMitigatesSuccessfulPlayerHit(t *testing.T) {
-	world := newCombatTestWorld()
+	// Land the hit against high stab defence, then roll midpoint damage.
+	world := NewWorldWithRollSource(&sequenceRollSource{values: []float64{0.1, 0.5}})
 	mustAddPlayer(t, world, "player-one", Position{X: -4, Z: -1}, 4)
 	target := world.combat.targets[dummyTargetID]
 	target.Defence = DefenceBonuses{Stab: 100}
@@ -548,7 +549,7 @@ func TestSwiftArmourCanBeUnequippedWhileRemainingInInventory(t *testing.T) {
 }
 
 func TestUnequippingWeaponUsesUnarmedAndAllowsDrop(t *testing.T) {
-	world := newCombatTestWorld()
+	world := NewWorldWithRollSource(fixedRollSource(0.2))
 	mustAddPlayer(t, world, "player-one", world.combat.targets[dummyTargetID].Position, 4)
 	if err := world.QueueUnequip(UnequipCommand{
 		PlayerID: "player-one", Sequence: 1, ItemID: string(WeaponSword),
