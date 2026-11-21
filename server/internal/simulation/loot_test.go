@@ -204,7 +204,7 @@ func TestPickupOutsideRangeApproachesThenCollects(t *testing.T) {
 		t.Fatalf("QueuePickup() returned an unexpected error: %v", err)
 	}
 	world.Step(50 * time.Millisecond)
-	if player := mustPlayer(t, world, "player-one"); !player.AutoPickingUp || player.Destination == nil {
+	if player := mustPlayer(t, world, "player-one"); !player.AutoPickingUp || player.Destination == nil || player.LastPickupCompletedSequence != 0 {
 		t.Fatalf("player did not begin pickup approach: %+v", player)
 	}
 
@@ -214,7 +214,7 @@ func TestPickupOutsideRangeApproachesThenCollects(t *testing.T) {
 	if got := len(world.Snapshot().Drops); got != 0 {
 		t.Fatalf("drop count after pickup approach = %d, want 0", got)
 	}
-	if player := mustPlayer(t, world, "player-one"); player.AutoPickingUp || player.Destination != nil {
+	if player := mustPlayer(t, world, "player-one"); player.AutoPickingUp || player.Destination != nil || player.LastPickupCompletedSequence != 1 {
 		t.Fatalf("player continued moving after pickup: %+v", player)
 	}
 }
@@ -231,6 +231,9 @@ func TestMoveCancelsPickupApproach(t *testing.T) {
 	world.Step(50 * time.Millisecond)
 
 	player := mustPlayer(t, world, "player-one")
+	if player.LastPickupCompletedSequence != 0 {
+		t.Fatal("cancelled pickup was confirmed")
+	}
 	if player.AutoPickingUp {
 		t.Fatal("player remains in pickup approach after a movement command")
 	}

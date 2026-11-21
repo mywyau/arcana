@@ -1,0 +1,292 @@
+category,subcategory,item_name,item_id,suggested_png,current_icon_path,client_label,in_placeholder_folder
+Ammunition,Arrow,Adamantite Arrow,adamantite_arrow,adamantite_arrow.png,client/assets/icons/ranged/arrows/adamantite_arrow.png,Adamantite Arrow,no
+Ammunition,Arrow,Bronze Arrow,bronze_arrow,bronze_arrow.png,client/assets/icons/ranged/arrows/bronze_arrow.png,Bronze Arrow,no
+Ammunition,Arrow,Iron Arrow,iron_arrow,iron_arrow.png,client/assets/icons/ranged/arrows/iron_arrow.png,Iron Arrow,no
+Ammunition,Arrow,Mithril Arrow,mithril_arrow,mithril_arrow.png,client/assets/icons/ranged/arrows/mithril_arrow.png,Mithril Arrow,no
+Ammunition,Arrow,Steel Arrow,steel_arrow,steel_arrow.png,client/assets/icons/ranged/arrows/steel_arrow.png,Steel Arrow,no
+Ammunition,Bolt,Adamantite Bolt,adamantite_bolt,adamantite_bolt.png,client/assets/icons/ranged/bolts/adamantite_bolt.png,Adamantite Bolt,no
+Ammunition,Bolt,Bronze Bolt,bronze_bolt,bronze_bolt.png,client/assets/icons/ranged/bolts/bronze_bolt.png,Bronze Bolt,no
+Ammunition,Bolt,Iron Bolt,iron_bolt,iron_bolt.png,client/assets/icons/ranged/bolts/iron_bolt.png,Iron Bolt,no
+Ammunition,Bolt,Mithril Bolt,mithril_bolt,mithril_bolt.png,client/assets/icons/ranged/bolts/mithril_bolt.png,Mithril Bolt,no
+Ammunition,Bolt,Steel Bolt,steel_bolt,steel_bolt.png,client/assets/icons/ranged/bolts/steel_bolt.png,Steel Bolt,no
+Armour,Body,Adamantite Platebody,adamantite_platebody,adamantite_platebody.png,client/assets/icons/equipment/armour/adamantite_platebody.png,Adamantite Platebody,no
+Armour,Body,Apprentice Robe Top,apprentice_robe_top,apprentice_robe_top.png,client/assets/icons/equipment/armour/apprentice_robe_top.png,Apprentice Robe Top,no
+Armour,Body,Bronze Platebody,bronze_platebody,bronze_platebody.png,client/assets/icons/equipment/armour/bronze_platebody.png,Bronze Platebody,no
+Armour,Body,Enchanted Robe Top,enchanted_robe_top,enchanted_robe_top.png,client/assets/icons/equipment/armour/enchanted_robe_top.png,Enchanted Robe Top,no
+Armour,Body,Hunter Body,hunter_body,hunter_body.png,client/assets/icons/equipment/armour/hunter_body.png,Hunter Body,no
+Armour,Body,Iron Platebody,iron_platebody,iron_platebody.png,client/assets/icons/equipment/armour/iron_platebody.png,Iron Platebody,no
+Armour,Body,Mage's Robe Top,mages_robe_top,mages_robe_top.png,client/assets/icons/equipment/armour/mages_robe_top.png,Mage's Robe Top,no
+Armour,Body,Marksman Body,marksman_body,marksman_body.png,client/assets/icons/equipment/armour/marksman_body.png,Marksman Body,no
+Armour,Body,Mithril Platebody,mithril_platebody,mithril_platebody.png,client/assets/icons/equipment/armour/mithril_platebody.png,Mithril Platebody,no
+Armour,Body,Moonspun Robe Top,moonspun_robe_top,moonspun_robe_top.png,client/assets/icons/equipment/armour/moonspun_robe_top.png,Moonspun Robe Top,no
+Armour,Body,Novice Ranger Body,novice_ranger_body,novice_ranger_body.png,client/assets/icons/equipment/armour/novice_ranger_body.png,Novice Ranger Body,no
+Armour,Body,Scout Body,scout_body,scout_body.png,client/assets/icons/equipment/armour/scout_body.png,Scout Body,no
+Armour,Body,Stardew Robe Top,stardew_robe_top,stardew_robe_top.png,client/assets/icons/equipment/armour/stardew_robe_top.png,Stardew Robe Top,no
+Armour,Body,Steel Platebody,steel_platebody,steel_platebody.png,client/assets/icons/equipment/armour/steel_platebody.png,Steel Platebody,no
+Armour,Body,Swift Body,swift_body,swift_body.png,client/assets/icons/equipment/armour/swift_body.png,Swift Body,no
+Armour,Body,Tracker Body,tracker_body,tracker_body.png,client/assets/icons/equipment/armour/tracker_body.png,Tracker Body,no
+Armour,Body,Training Plate,training_plate,training_plate.png,client/assets/icons/equipment/armour/training_plate.png,Training Plate,no
+Armour,Feet,Adamantite Boots,adamantite_boots,adamantite_boots.png,client/assets/icons/equipment/armour/adamantite_boots.png,Adamantite Boots,no
+Armour,Feet,Apprentice Boots,apprentice_boots,apprentice_boots.png,client/assets/icons/equipment/armour/apprentice_boots.png,Apprentice Boots,no
+Armour,Feet,Bronze Boots,bronze_boots,bronze_boots.png,client/assets/icons/equipment/armour/bronze_boots.png,Bronze Boots,no
+Armour,Feet,Enchanted Boots,enchanted_boots,enchanted_boots.png,client/assets/icons/equipment/armour/enchanted_boots.png,Enchanted Boots,no
+Armour,Feet,Hunter Boots,hunter_boots,hunter_boots.png,client/assets/icons/equipment/armour/hunter_boots.png,Hunter Boots,no
+Armour,Feet,Iron Boots,iron_boots,iron_boots.png,client/assets/icons/equipment/armour/iron_boots.png,Iron Boots,no
+Armour,Feet,Mage's Boots,mages_boots,mages_boots.png,client/assets/icons/equipment/armour/mages_boots.png,Mage's Boots,no
+Armour,Feet,Marksman Boots,marksman_boots,marksman_boots.png,client/assets/icons/equipment/armour/marksman_boots.png,Marksman Boots,no
+Armour,Feet,Mithril Boots,mithril_boots,mithril_boots.png,client/assets/icons/equipment/armour/mithril_boots.png,Mithril Boots,no
+Armour,Feet,Moonspun Boots,moonspun_boots,moonspun_boots.png,client/assets/icons/equipment/armour/moonspun_boots.png,Moonspun Boots,no
+Armour,Feet,Novice Ranger Boots,novice_ranger_boots,novice_ranger_boots.png,client/assets/icons/equipment/armour/novice_ranger_boots.png,Novice Ranger Boots,no
+Armour,Feet,Scout Boots,scout_boots,scout_boots.png,client/assets/icons/equipment/armour/scout_boots.png,Scout Boots,no
+Armour,Feet,Stardew Boots,stardew_boots,stardew_boots.png,client/assets/icons/equipment/armour/stardew_boots.png,Stardew Boots,no
+Armour,Feet,Steel Boots,steel_boots,steel_boots.png,client/assets/icons/equipment/armour/steel_boots.png,Steel Boots,no
+Armour,Feet,Swift Boots,swift_boots,swift_boots.png,client/assets/icons/equipment/armour/swift_boots.png,Swift Boots,no
+Armour,Feet,Tracker Boots,tracker_boots,tracker_boots.png,client/assets/icons/equipment/armour/tracker_boots.png,Tracker Boots,no
+Armour,Hands,Adamantite Gloves,adamantite_gloves,adamantite_gloves.png,client/assets/icons/equipment/armour/adamantite_gloves.png,Adamantite Gloves,no
+Armour,Hands,Apprentice Gloves,apprentice_gloves,apprentice_gloves.png,client/assets/icons/equipment/armour/apprentice_gloves.png,Apprentice Gloves,no
+Armour,Hands,Bronze Gloves,bronze_gloves,bronze_gloves.png,client/assets/icons/equipment/armour/bronze_gloves.png,Bronze Gloves,no
+Armour,Hands,Enchanted Gloves,enchanted_gloves,enchanted_gloves.png,client/assets/icons/equipment/armour/enchanted_gloves.png,Enchanted Gloves,no
+Armour,Hands,Hunter Gloves,hunter_gloves,hunter_gloves.png,client/assets/icons/equipment/armour/hunter_gloves.png,Hunter Gloves,no
+Armour,Hands,Iron Gloves,iron_gloves,iron_gloves.png,client/assets/icons/equipment/armour/iron_gloves.png,Iron Gloves,no
+Armour,Hands,Mage's Gloves,mages_gloves,mages_gloves.png,client/assets/icons/equipment/armour/mages_gloves.png,Mage's Gloves,no
+Armour,Hands,Marksman Gloves,marksman_gloves,marksman_gloves.png,client/assets/icons/equipment/armour/marksman_gloves.png,Marksman Gloves,no
+Armour,Hands,Mithril Gloves,mithril_gloves,mithril_gloves.png,client/assets/icons/equipment/armour/mithril_gloves.png,Mithril Gloves,no
+Armour,Hands,Moonspun Gloves,moonspun_gloves,moonspun_gloves.png,client/assets/icons/equipment/armour/moonspun_gloves.png,Moonspun Gloves,no
+Armour,Hands,Novice Ranger Gloves,novice_ranger_gloves,novice_ranger_gloves.png,client/assets/icons/equipment/armour/novice_ranger_gloves.png,Novice Ranger Gloves,no
+Armour,Hands,Scout Gloves,scout_gloves,scout_gloves.png,client/assets/icons/equipment/armour/scout_gloves.png,Scout Gloves,no
+Armour,Hands,Stardew Gloves,stardew_gloves,stardew_gloves.png,client/assets/icons/equipment/armour/stardew_gloves.png,Stardew Gloves,no
+Armour,Hands,Steel Gloves,steel_gloves,steel_gloves.png,client/assets/icons/equipment/armour/steel_gloves.png,Steel Gloves,no
+Armour,Hands,Tracker Gloves,tracker_gloves,tracker_gloves.png,client/assets/icons/equipment/armour/tracker_gloves.png,Tracker Gloves,no
+Armour,Head,Adamantite Helm,adamantite_helm,adamantite_helm.png,client/assets/icons/equipment/armour/adamantite_helm.png,Adamantite Helm,no
+Armour,Head,Apprentice Hood,apprentice_hood,apprentice_hood.png,client/assets/icons/equipment/armour/apprentice_hood.png,Apprentice Hood,no
+Armour,Head,Bronze Helm,bronze_helm,bronze_helm.png,client/assets/icons/equipment/armour/bronze_helm.png,Bronze Helm,no
+Armour,Head,Enchanted Hood,enchanted_hood,enchanted_hood.png,client/assets/icons/equipment/armour/enchanted_hood.png,Enchanted Hood,no
+Armour,Head,Hunter Hood,hunter_hood,hunter_hood.png,client/assets/icons/equipment/armour/hunter_hood.png,Hunter Hood,no
+Armour,Head,Iron Helm,iron_helm,iron_helm.png,client/assets/icons/equipment/armour/iron_helm.png,Iron Helm,no
+Armour,Head,Mage's Hood,mages_hood,mages_hood.png,client/assets/icons/equipment/armour/mages_hood.png,Mage's Hood,no
+Armour,Head,Marksman Hood,marksman_hood,marksman_hood.png,client/assets/icons/equipment/armour/marksman_hood.png,Marksman Hood,no
+Armour,Head,Mithril Helm,mithril_helm,mithril_helm.png,client/assets/icons/equipment/armour/mithril_helm.png,Mithril Helm,no
+Armour,Head,Moonspun Hood,moonspun_hood,moonspun_hood.png,client/assets/icons/equipment/armour/moonspun_hood.png,Moonspun Hood,no
+Armour,Head,Novice Ranger Hood,novice_ranger_hood,novice_ranger_hood.png,client/assets/icons/equipment/armour/novice_ranger_hood.png,Novice Ranger Hood,no
+Armour,Head,Scout Hood,scout_hood,scout_hood.png,client/assets/icons/equipment/armour/scout_hood.png,Scout Hood,no
+Armour,Head,Stardew Hood,stardew_hood,stardew_hood.png,client/assets/icons/equipment/armour/stardew_hood.png,Stardew Hood,no
+Armour,Head,Steel Helm,steel_helm,steel_helm.png,client/assets/icons/equipment/armour/steel_helm.png,Steel Helm,no
+Armour,Head,Swift Helm,swift_helm,swift_helm.png,client/assets/icons/equipment/armour/swift_helm.png,Swift Helm,no
+Armour,Head,Tracker Hood,tracker_hood,tracker_hood.png,client/assets/icons/equipment/armour/tracker_hood.png,Tracker Hood,no
+Armour,Head,Training Helm,training_helm,training_helm.png,client/assets/icons/equipment/armour/training_helm.png,Training Helm,no
+Armour,Legs,Adamantite Legs,adamantite_legs,adamantite_legs.png,client/assets/icons/equipment/armour/adamantite_legs.png,Adamantite Legs,no
+Armour,Legs,Apprentice Bottoms,apprentice_bottoms,apprentice_bottoms.png,client/assets/icons/equipment/armour/apprentice_bottoms.png,Apprentice Bottoms,no
+Armour,Legs,Bronze Legs,bronze_legs,bronze_legs.png,client/assets/icons/equipment/armour/bronze_legs.png,Bronze Legs,no
+Armour,Legs,Enchanted Bottoms,enchanted_bottoms,enchanted_bottoms.png,client/assets/icons/equipment/armour/enchanted_bottoms.png,Enchanted Bottoms,no
+Armour,Legs,Hunter Legs,hunter_legs,hunter_legs.png,client/assets/icons/equipment/armour/hunter_legs.png,Hunter Legs,no
+Armour,Legs,Iron Legs,iron_legs,iron_legs.png,client/assets/icons/equipment/armour/iron_legs.png,Iron Legs,no
+Armour,Legs,Mage's Bottoms,mages_bottoms,mages_bottoms.png,client/assets/icons/equipment/armour/mages_bottoms.png,Mage's Bottoms,no
+Armour,Legs,Marksman Legs,marksman_legs,marksman_legs.png,client/assets/icons/equipment/armour/marksman_legs.png,Marksman Legs,no
+Armour,Legs,Mithril Legs,mithril_legs,mithril_legs.png,client/assets/icons/equipment/armour/mithril_legs.png,Mithril Legs,no
+Armour,Legs,Moonspun Bottoms,moonspun_bottoms,moonspun_bottoms.png,client/assets/icons/equipment/armour/moonspun_bottoms.png,Moonspun Bottoms,no
+Armour,Legs,Novice Ranger Legs,novice_ranger_legs,novice_ranger_legs.png,client/assets/icons/equipment/armour/novice_ranger_legs.png,Novice Ranger Legs,no
+Armour,Legs,Scout Legs,scout_legs,scout_legs.png,client/assets/icons/equipment/armour/scout_legs.png,Scout Legs,no
+Armour,Legs,Stardew Bottoms,stardew_bottoms,stardew_bottoms.png,client/assets/icons/equipment/armour/stardew_bottoms.png,Stardew Bottoms,no
+Armour,Legs,Steel Legs,steel_legs,steel_legs.png,client/assets/icons/equipment/armour/steel_legs.png,Steel Legs,no
+Armour,Legs,Tracker Legs,tracker_legs,tracker_legs.png,client/assets/icons/equipment/armour/tracker_legs.png,Tracker Legs,no
+Cooking,Fruit,Dawncrisp Apple,dawncrisp_apple,dawncrisp_apple.png,client/assets/icons/items/ingredients/dawncrisp_apple.png,Dawncrisp Apple,no
+Cooking,Fruit,Duskplum,duskplum,duskplum.png,client/assets/icons/items/ingredients/duskplum.png,Duskplum,no
+Cooking,Fruit,Moondrop Pear,moondrop_pear,moondrop_pear.png,client/assets/icons/items/ingredients/moondrop_pear.png,Moondrop Pear,no
+Cooking,Raw meat,Raw Beef,raw_beef,raw_beef.png,client/assets/icons/items/raw_beef.png,Raw Beef,no
+Cooking,Raw meat,Raw Chicken,raw_chicken,raw_chicken.png,client/assets/icons/items/raw_chicken.png,Raw Chicken,no
+Cooking,Vegetable,Emberhorn Carrot,emberhorn_carrot,emberhorn_carrot.png,client/assets/icons/items/ingredients/emberhorn_carrot.png,Emberhorn Carrot,no
+Cooking,Vegetable,Frostveil Cabbage,frostveil_cabbage,frostveil_cabbage.png,client/assets/icons/items/ingredients/frostveil_cabbage.png,Frostveil Cabbage,no
+Cooking,Vegetable,Lantern Squash,lantern_squash,lantern_squash.png,client/assets/icons/items/ingredients/lantern_squash.png,Lantern Squash,no
+Crafting,Material,Flax,flax,flax.png,client/assets/icons/items/materials/flax.png,Flax,no
+Crafting,Material,Leather,leather,leather.png,client/assets/icons/items/materials/leather.png,Leather,no
+Crafting,Material,Thread,thread,thread.png,client/assets/icons/items/tools/thread.png,Thread,no
+Currency,Coins,Coins,coins,coins.png,client/assets/icons/items/coins.png,Coins,no
+Equipment,Cape,Arcanist Cape,arcanist_cape,arcanist_cape.png,client/assets/icons/equipment/capes/arcanist_cape.png,Arcanist Cape,no
+Equipment,Cape,Vanguard Cape,vanguard_cape,vanguard_cape.png,client/assets/icons/equipment/capes/vanguard_cape.png,Vanguard Cape,no
+Equipment,Cape,Wayfarer Cape,wayfarer_cape,wayfarer_cape.png,client/assets/icons/equipment/capes/wayfarer_cape.png,Wayfarer Cape,no
+Fishing and cooking,Burnt fish,Burnt Fish,burnt_fish,burnt_fish.png,client/assets/icons/items/fish/burnt_fish.png,Burnt Fish,no
+Fishing and cooking,Cooked fish,Cooked Lobster,cooked_lobster,cooked_lobster.png,client/assets/icons/items/fish/cooked_lobster.png,Cooked Lobster,no
+Fishing and cooking,Cooked fish,Cooked Minnow,cooked_minnow,cooked_minnow.png,client/assets/icons/items/fish/cooked_minnow.png,Cooked Minnow,no
+Fishing and cooking,Cooked fish,Cooked Salmon,cooked_salmon,cooked_salmon.png,client/assets/icons/items/fish/cooked_salmon.png,Cooked Salmon,no
+Fishing and cooking,Cooked fish,Cooked Trout,cooked_trout,cooked_trout.png,client/assets/icons/items/fish/cooked_trout.png,Cooked Trout,no
+Fishing and cooking,Cooked fish,Cooked Tuna,cooked_tuna,cooked_tuna.png,client/assets/icons/items/fish/cooked_tuna.png,Cooked Tuna,no
+Fishing and cooking,Raw fish,Raw Lobster,raw_lobster,raw_lobster.png,client/assets/icons/items/fish/raw_lobster.png,Raw Lobster,no
+Fishing and cooking,Raw fish,Raw Minnow,raw_minnow,raw_minnow.png,client/assets/icons/items/fish/raw_minnow.png,Raw Minnow,no
+Fishing and cooking,Raw fish,Raw Salmon,raw_salmon,raw_salmon.png,client/assets/icons/items/fish/raw_salmon.png,Raw Salmon,no
+Fishing and cooking,Raw fish,Raw Trout,raw_trout,raw_trout.png,client/assets/icons/items/fish/raw_trout.png,Raw Trout,no
+Fishing and cooking,Raw fish,Raw Tuna,raw_tuna,raw_tuna.png,client/assets/icons/items/fish/raw_tuna.png,Raw Tuna,no
+Fletching,Component,Adamantite Arrow Tips,adamantite_arrow_tips,adamantite_arrow_tips.png,client/assets/icons/items/fletching/adamantite_arrow_tips.png,Adamantite Arrow Tips,no
+Fletching,Component,Arrow Shafts,arrow_shafts,arrow_shafts.png,client/assets/icons/items/fletching/arrow_shafts.png,Arrow Shafts,no
+Fletching,Component,Bowstring,bowstring,bowstring.png,client/assets/icons/items/fletching/bowstring.png,Bowstring,no
+Fletching,Component,Bronze Arrow Tips,bronze_arrow_tips,bronze_arrow_tips.png,client/assets/icons/items/fletching/bronze_arrow_tips.png,Bronze Arrow Tips,no
+Fletching,Component,Feathers,feathers,feathers.png,client/assets/icons/items/fletching/feathers.png,Feathers,no
+Fletching,Component,Iron Arrow Tips,iron_arrow_tips,iron_arrow_tips.png,client/assets/icons/items/fletching/iron_arrow_tips.png,Iron Arrow Tips,no
+Fletching,Component,Mithril Arrow Tips,mithril_arrow_tips,mithril_arrow_tips.png,client/assets/icons/items/fletching/mithril_arrow_tips.png,Mithril Arrow Tips,no
+Fletching,Component,Steel Arrow Tips,steel_arrow_tips,steel_arrow_tips.png,client/assets/icons/items/fletching/steel_arrow_tips.png,Steel Arrow Tips,no
+Fletching,Unstrung bow,Unstrung Maple Shortbow,unstrung_maple_shortbow,unstrung_maple_shortbow.png,client/assets/icons/items/fletching/unstrung_maple_shortbow.png,Unstrung Maple Shortbow,no
+Fletching,Unstrung bow,Unstrung Oak Shortbow,unstrung_oak_shortbow,unstrung_oak_shortbow.png,client/assets/icons/items/fletching/unstrung_oak_shortbow.png,Unstrung Oak Shortbow,no
+Fletching,Unstrung bow,Unstrung Shortbow,unstrung_shortbow,unstrung_shortbow.png,client/assets/icons/items/fletching/unstrung_shortbow.png,Unstrung Shortbow,no
+Fletching,Unstrung bow,Unstrung Willow Shortbow,unstrung_willow_shortbow,unstrung_willow_shortbow.png,client/assets/icons/items/fletching/unstrung_willow_shortbow.png,Unstrung Willow Shortbow,no
+Fletching,Unstrung bow,Unstrung Yew Shortbow,unstrung_yew_shortbow,unstrung_yew_shortbow.png,client/assets/icons/items/fletching/unstrung_yew_shortbow.png,Unstrung Yew Shortbow,no
+Gems,Cut,Amethyst,amethyst,amethyst.png,client/assets/icons/items/materials/amethyst.png,Amethyst,no
+Gems,Cut,Aquamarine,aquamarine,aquamarine.png,client/assets/icons/items/materials/aquamarine.png,Aquamarine,no
+Gems,Cut,Diamond,diamond,diamond.png,client/assets/icons/items/materials/diamond.png,Diamond,no
+Gems,Cut,Emerald,emerald,emerald.png,client/assets/icons/items/materials/emerald.png,Emerald,no
+Gems,Cut,Onyx,onyx,onyx.png,client/assets/icons/items/materials/onyx.png,Onyx,no
+Gems,Cut,Opal,opal,opal.png,client/assets/icons/items/materials/opal.png,Opal,no
+Gems,Cut,Ruby,ruby,ruby.png,client/assets/icons/items/materials/ruby.png,Ruby,no
+Gems,Cut,Sapphire,sapphire,sapphire.png,client/assets/icons/items/materials/sapphire.png,Sapphire,no
+Gems,Cut,Topaz,topaz,topaz.png,client/assets/icons/items/materials/topaz.png,Topaz,no
+Gems,Uncut,Uncut Amethyst,uncut_amethyst,uncut_amethyst.png,client/assets/icons/items/materials/uncut_amethyst.png,Uncut Amethyst,no
+Gems,Uncut,Uncut Aquamarine,uncut_aquamarine,uncut_aquamarine.png,client/assets/icons/items/materials/uncut_aquamarine.png,Uncut Aquamarine,no
+Gems,Uncut,Uncut Diamond,uncut_diamond,uncut_diamond.png,client/assets/icons/items/materials/uncut_diamond.png,Uncut Diamond,no
+Gems,Uncut,Uncut Emerald,uncut_emerald,uncut_emerald.png,client/assets/icons/items/materials/uncut_emerald.png,Uncut Emerald,no
+Gems,Uncut,Uncut Onyx,uncut_onyx,uncut_onyx.png,client/assets/icons/items/materials/uncut_onyx.png,Uncut Onyx,no
+Gems,Uncut,Uncut Opal,uncut_opal,uncut_opal.png,client/assets/icons/items/materials/uncut_opal.png,Uncut Opal,no
+Gems,Uncut,Uncut Ruby,uncut_ruby,uncut_ruby.png,client/assets/icons/items/materials/uncut_ruby.png,Uncut Ruby,no
+Gems,Uncut,Uncut Sapphire,uncut_sapphire,uncut_sapphire.png,client/assets/icons/items/materials/uncut_sapphire.png,Uncut Sapphire,no
+Gems,Uncut,Uncut Topaz,uncut_topaz,uncut_topaz.png,client/assets/icons/items/materials/uncut_topaz.png,Uncut Topaz,no
+Herblore,Herb,Ashmint,ashmint,ashmint.png,client/assets/icons/items/materials/herbs/ashmint.png,Ashmint,no
+Herblore,Herb,Bloodfern,bloodfern,bloodfern.png,client/assets/icons/items/materials/herbs/bloodfern.png,Bloodfern,no
+Herblore,Herb,Dawnpetal,dawnpetal,dawnpetal.png,client/assets/icons/items/materials/herbs/dawnpetal.png,Dawnpetal,no
+Herblore,Herb,Nightbloom,nightbloom,nightbloom.png,client/assets/icons/items/materials/herbs/nightbloom.png,Nightbloom,no
+Herblore,Herb,Silverthorn,silverthorn,silverthorn.png,client/assets/icons/items/materials/herbs/silverthorn.png,Silverthorn,no
+Herblore,Herb,Starwort,starwort,starwort.png,client/assets/icons/items/materials/herbs/starwort.png,Starwort,no
+Herblore,Herb,Stormsage,stormsage,stormsage.png,client/assets/icons/items/materials/herbs/stormsage.png,Stormsage,no
+Herblore,Herb,Swiftleaf,swiftleaf,swiftleaf.png,client/assets/icons/items/materials/herbs/swiftleaf.png,Swiftleaf,no
+Herblore,Herb,Whisperweed,whisperweed,whisperweed.png,client/assets/icons/items/materials/herbs/whisperweed.png,Whisperweed,no
+Herblore,Herb,Witchbloom,witchbloom,witchbloom.png,client/assets/icons/items/materials/herbs/witchbloom.png,Witchbloom,no
+Herblore,Ingredient,Fish Oil,fish_oil,fish_oil.png,client/assets/icons/items/ingredients/fish_oil.png,Fish Oil,no
+Herblore,Ingredient,Hollow Marrow,hollow_marrow,hollow_marrow.png,client/assets/icons/items/ingredients/hollow_marrow.png,Hollow Marrow,no
+Herblore,Ingredient,Pearlscale,pearlscale,pearlscale.png,client/assets/icons/items/ingredients/pearlscale.png,Pearlscale,no
+Herblore,Ingredient,Pine Resin,pine_resin,pine_resin.png,client/assets/icons/items/ingredients/pine_resin.png,Pine Resin,no
+Herblore,Ingredient,Sacred Dust,sacred_dust,sacred_dust.png,client/assets/icons/items/ingredients/sacred_dust.png,Sacred Dust,no
+Herblore,Ingredient,Vial of Water,vial_of_water,vial_of_water.png,client/assets/icons/items/consumables/vial_of_water.png,Vial Of Water,no
+Herblore,Mushroom,Black Trumpet,black_trumpet,black_trumpet.png,client/assets/icons/items/materials/mushrooms/black_trumpet.png,Black Trumpet,no
+Herblore,Mushroom,Dreamveil,dreamveil,dreamveil.png,client/assets/icons/items/materials/mushrooms/dreamveil.png,Dreamveil,no
+Herblore,Mushroom,Emberel,emberel,emberel.png,client/assets/icons/items/materials/mushrooms/emberel.png,Emberel,no
+Herblore,Mushroom,GhostInk,ghostink,ghostink.png,client/assets/icons/items/materials/mushrooms/ghostink.png,GhostInk,no
+Herblore,Mushroom,Glowcap,glowcap,glowcap.png,client/assets/icons/items/materials/mushrooms/glowcap.png,Glowcap,no
+Herblore,Mushroom,Ironstalk,ironstalk,ironstalk.png,client/assets/icons/items/materials/mushrooms/ironstalk.png,Ironstalk,no
+Herblore,Mushroom,Miremane,miremane,miremane.png,client/assets/icons/items/materials/mushrooms/miremane.png,Miremane,no
+Herblore,Potion,Gatherer's Tonic,gatherers_tonic,gatherers_tonic.png,client/assets/icons/items/consumables/gatherers_tonic.png,Gatherer's Tonic,no
+Herblore,Potion,Greater Magic Potion,greater_magic_potion,greater_magic_potion.png,client/assets/icons/items/consumables/greater_magic_potion.png,Greater Magic Potion,no
+Herblore,Potion,Greater Melee Potion,greater_melee_potion,greater_melee_potion.png,client/assets/icons/items/consumables/greater_melee_potion.png,Greater Melee Potion,no
+Herblore,Potion,Greater Ranging Potion,greater_ranging_potion,greater_ranging_potion.png,client/assets/icons/items/consumables/greater_ranging_potion.png,Greater Ranging Potion,no
+Herblore,Potion,Magic Potion,magic_potion,magic_potion.png,client/assets/icons/items/consumables/magic_potion.png,Magic Potion,no
+Herblore,Potion,Melee Potion,melee_potion,melee_potion.png,client/assets/icons/items/consumables/melee_potion.png,Melee Potion,no
+Herblore,Potion,Mending Draught,mending_draught,mending_draught.png,client/assets/icons/items/consumables/mending_draught.png,Mending Draught,no
+Herblore,Potion,Minor Healing Potion,minor_healing_potion,minor_healing_potion.png,client/assets/icons/items/consumables/minor_healing_potion.png,Minor Healing Potion,no
+Herblore,Potion,Murky Brew,murky_brew,murky_brew.png,client/assets/icons/items/consumables/murky_brew.png,Murky Brew,no
+Herblore,Potion,Prayer Potion,prayer_potion,prayer_potion.png,client/assets/icons/items/consumables/prayer_potion.png,Prayer Potion,no
+Herblore,Potion,Ranging Potion,ranging_potion,ranging_potion.png,client/assets/icons/items/consumables/ranging_potion.png,Ranging Potion,no
+Herblore,Potion,Surefoot Tonic,surefoot_tonic,surefoot_tonic.png,client/assets/icons/items/consumables/surefoot_tonic.png,Surefoot Tonic,no
+Herblore,Spice,Cinnabark,cinnabark,cinnabark.png,client/assets/icons/items/materials/spices/cinnabark.png,Cinnabark,no
+Herblore,Spice,Fire Pepper,fire_pepper,fire_pepper.png,client/assets/icons/items/materials/spices/fire_pepper.png,Fire Pepper,no
+Herblore,Spice,Golden Saffron,golden_saffron,golden_saffron.png,client/assets/icons/items/materials/spices/golden_saffron.png,Golden Saffron,no
+Herblore,Spice,Star Anise,star_anise,star_anise.png,client/assets/icons/items/materials/spices/star_anise.png,Star Anise,no
+Jewellery,Amulet,Amulet of Fury,amulet_of_fury,amulet_of_fury.png,client/assets/icons/equipment/amulets/amulet_of_fury.png,Amulet of Fury,no
+Jewellery,Amulet,Diamond Amulet,diamond_amulet,diamond_amulet.png,client/assets/icons/equipment/amulets/diamond_amulet.png,Diamond Amulet,no
+Jewellery,Amulet,Emerald Amulet,emerald_amulet,emerald_amulet.png,client/assets/icons/equipment/amulets/emerald_amulet.png,Emerald Amulet,no
+Jewellery,Amulet,Ruby Amulet,ruby_amulet,ruby_amulet.png,client/assets/icons/equipment/amulets/ruby_amulet.png,Ruby Amulet,no
+Jewellery,Amulet,Sapphire Amulet,sapphire_amulet,sapphire_amulet.png,client/assets/icons/equipment/amulets/sapphire_amulet.png,Sapphire Amulet,no
+Jewellery,Ring,Diamond Ring,diamond_ring,diamond_ring.png,client/assets/icons/equipment/rings/diamond_ring.png,Diamond Ring,no
+Jewellery,Ring,Emerald Ring,emerald_ring,emerald_ring.png,client/assets/icons/equipment/rings/emerald_ring.png,Emerald Ring,no
+Jewellery,Ring,Mage Tyrant's Ring,mage_tyrants_ring,mage_tyrants_ring.png,client/assets/icons/equipment/rings/mage_tyrants_ring.png,Mage Tyrant's Ring,no
+Jewellery,Ring,Ranged Tyrant's Ring,ranged_tyrants_ring,ranged_tyrants_ring.png,client/assets/icons/equipment/rings/ranged_tyrants_ring.png,Ranged Tyrant's Ring,no
+Jewellery,Ring,Ring of Marksmanship,ring_of_marksmanship,ring_of_marksmanship.png,client/assets/icons/equipment/rings/ring_of_marksmanship.png,Ring of Marksmanship,no
+Jewellery,Ring,Ring of Might,ring_of_might,ring_of_might.png,client/assets/icons/equipment/rings/ring_of_might.png,Ring of Might,no
+Jewellery,Ring,Ring of Sorcery,ring_of_sorcery,ring_of_sorcery.png,client/assets/icons/equipment/rings/ring_of_sorcery.png,Ring of Sorcery,no
+Jewellery,Ring,Ruby Ring,ruby_ring,ruby_ring.png,client/assets/icons/equipment/rings/ruby_ring.png,Ruby Ring,no
+Jewellery,Ring,Sapphire Ring,sapphire_ring,sapphire_ring.png,client/assets/icons/equipment/rings/sapphire_ring.png,Sapphire Ring,no
+Jewellery,Ring,Tyrant's Ring,tyrants_ring,tyrants_ring.png,client/assets/icons/equipment/rings/tyrants_ring.png,Tyrant's Ring,no
+Magic,Rune,Aether Rune,aether_rune,aether_rune.png,client/assets/icons/runes/aether_rune.png,Aether Rune,no
+Magic,Rune,Air Rune,air_rune,air_rune.png,client/assets/icons/runes/air_rune.png,Air Rune,no
+Magic,Rune,Earth Rune,earth_rune,earth_rune.png,client/assets/icons/runes/earth_rune.png,Earth Rune,no
+Magic,Rune,Fire Rune,fire_rune,fire_rune.png,client/assets/icons/runes/fire_rune.png,Fire Rune,no
+Magic,Rune,Focus Rune,focus_rune,focus_rune.png,client/assets/icons/runes/focus_rune.png,Focus Rune,no
+Magic,Rune,Hex Rune,hex_rune,hex_rune.png,client/assets/icons/runes/hex_rune.png,Hex Rune,no
+Magic,Rune,Holy Rune,holy_rune,holy_rune.png,client/assets/icons/runes/holy_rune.png,Holy Rune,no
+Magic,Rune,Nature Rune,nature_rune,nature_rune.png,client/assets/icons/runes/nature_rune.png,Nature Rune,no
+Magic,Rune,Shadow Rune,shadow_rune,shadow_rune.png,client/assets/icons/runes/shadow_rune.png,Shadow Rune,no
+Magic,Rune,Spirit Rune,spirit_rune,spirit_rune.png,client/assets/icons/runes/spirit_rune.png,Spirit Rune,no
+Magic,Rune,Vital Rune,vital_rune,vital_rune.png,client/assets/icons/runes/vital_rune.png,Vital Rune,no
+Magic,Rune,Water Rune,water_rune,water_rune.png,client/assets/icons/runes/water_rune.png,Water Rune,no
+Magic,Rune,Wrath Rune,wrath_rune,wrath_rune.png,client/assets/icons/runes/wrath_rune.png,Wrath Rune,no
+Magic,Spellbook,Cleric's Tome,clerics_tome,clerics_tome.png,client/assets/icons/equipment/spellbooks/clerics_tome.png,Cleric's Tome,no
+Magic,Spellbook,Holy Book,holy_book,holy_book.png,client/assets/icons/equipment/spellbooks/holy_book.png,Holy Book,no
+Magic,Spellbook,Skin Bible,skin_bible,skin_bible.png,client/assets/icons/equipment/spellbooks/skin_bible.png,Skin Bible,no
+Magic,Spellbook,Standard Spellbook,standard_spellbook,standard_spellbook.png,client/assets/icons/equipment/spellbooks/standard_spellbook.png,Standard Spellbook,no
+Mining,Mineral,Clay,clay,clay.png,client/assets/icons/items/materials/clay.png,Clay,no
+Mining,Mineral,Coal,coal,coal.png,client/assets/icons/ore/coal.png,Coal,no
+Mining,Ore,Adamantite Ore,adamantite_ore,adamantite_ore.png,client/assets/icons/items/materials/adamantite_ore.png,Adamantite Ore,no
+Mining,Ore,Copper Ore,copper_ore,copper_ore.png,client/assets/icons/ore/copper_ore.png,Copper Ore,no
+Mining,Ore,Gold Ore,gold_ore,gold_ore.png,client/assets/icons/items/materials/gold_ore.png,Gold Ore,no
+Mining,Ore,Iron Ore,iron_ore,iron_ore.png,client/assets/icons/ore/iron_ore.png,Iron Ore,no
+Mining,Ore,Mithril Ore,mithril_ore,mithril_ore.png,client/assets/icons/ore/mithril_ore.png,Mithril Ore,no
+Mining,Ore,Silver Ore,silver_ore,silver_ore.png,client/assets/icons/items/materials/silver_ore.png,Silver Ore,no
+Mining,Ore,Tin Ore,tin_ore,tin_ore.png,client/assets/icons/ore/tin_ore.png,Tin Ore,no
+Offhands,Buckler,Hide Buckler,hide_buckler,hide_buckler.png,client/assets/icons/items/hide_buckler.png,Hide Buckler,no
+Offhands,Dirk,Iron Dirk,iron_dirk,iron_dirk.png,client/assets/icons/equipment/weapons/iron_dirk.png,Iron Dirk,no
+Offhands,Focus,Silver Focus,silver_focus,silver_focus.png,client/assets/icons/items/silver_focus.png,Silver Focus,no
+Offhands,Shield,Adamantite Shield,adamantite_shield,adamantite_shield.png,client/assets/icons/equipment/armour/adamantite_shield.png,Adamantite Shield,no
+Offhands,Shield,Bronze Shield,bronze_shield,bronze_shield.png,client/assets/icons/equipment/armour/bronze_shield.png,Bronze Shield,no
+Offhands,Shield,Iron Shield,iron_shield,iron_shield.png,client/assets/icons/equipment/armour/iron_shield.png,Iron Shield,no
+Offhands,Shield,Mithril Shield,mithril_shield,mithril_shield.png,client/assets/icons/equipment/armour/mithril_shield.png,Mithril Shield,no
+Offhands,Shield,Steel Shield,steel_shield,steel_shield.png,client/assets/icons/equipment/armour/steel_shield.png,Steel Shield,no
+Prayer,Bones,Bones,bones,bones.png,client/assets/icons/items/materials/bones.png,Bones,no
+Runecrafting,Essence,Runestone,runestone,runestone.png,client/assets/icons/runes/runestone.png,Runestone,no
+Smithing,Bar,Adamantite Bar,adamantite_bar,adamantite_bar.png,client/assets/icons/items/materials/adamantite_bar.png,Adamantite Bar,no
+Smithing,Bar,Bronze Bar,bronze_bar,bronze_bar.png,client/assets/icons/bars/bronze_bar.png,Bronze Bar,no
+Smithing,Bar,Gold Bar,gold_bar,gold_bar.png,client/assets/icons/items/materials/gold_bar.png,Gold Bar,no
+Smithing,Bar,Iron Bar,iron_bar,iron_bar.png,client/assets/icons/bars/iron_bar.png,Iron Bar,no
+Smithing,Bar,Mithril Bar,mithril_bar,mithril_bar.png,client/assets/icons/bars/mithril_bar.png,Mithril Bar,no
+Smithing,Bar,Silver Bar,silver_bar,silver_bar.png,client/assets/icons/bars/silver_bar.png,Silver Bar,no
+Smithing,Bar,Steel Bar,steel_bar,steel_bar.png,client/assets/icons/items/materials/steel_bar.png,Steel Bar,no
+Tools,Axe,Bronze Axe,bronze_axe,bronze_axe.png,client/assets/icons/items/bronze_axe.png,Bronze Axe,no
+Tools,Axe,Iron Axe,iron_axe,iron_axe.png,client/assets/icons/items/iron_axe.png,Iron Axe,no
+Tools,Axe,Mithril Axe,mithril_axe,mithril_axe.png,client/assets/icons/items/mithril_axe.png,Mithril Axe,no
+Tools,Axe,Steel Axe,steel_axe,steel_axe.png,client/assets/icons/items/steel_axe.png,Steel Axe,no
+Tools,Fishing,Fishing Rod,fishing_rod,fishing_rod.png,client/assets/icons/items/tools/fishing_rod.png,Fishing Rod,no
+Tools,Fishing,Lobster Cage,lobster_cage,lobster_cage.png,client/assets/icons/items/tools/lobster_cage.png,Lobster Cage,no
+Tools,Hand tool,Chisel,chisel,chisel.png,client/assets/icons/items/tools/chisel.png,Chisel,no
+Tools,Hand tool,Hammer,hammer,hammer.png,client/assets/icons/items/tools/hammer.png,Hammer,no
+Tools,Hand tool,Knife,knife,knife.png,client/assets/icons/items/tools/knife.png,Knife,no
+Tools,Hand tool,Sewing Needle,sewing_needle,sewing_needle.png,client/assets/icons/items/tools/sewing_needle.png,Sewing Needle,no
+Tools,Hand tool,Tinderbox,tinderbox,tinderbox.png,client/assets/icons/items/tools/tinderbox.png,Tinderbox,no
+Tools,Mould,Amulet Mould,amulet_mould,amulet_mould.png,client/assets/icons/items/tools/amulet_mould.png,Amulet Mould,no
+Tools,Mould,Ring Mould,ring_mould,ring_mould.png,client/assets/icons/items/tools/ring_mould.png,Ring Mould,no
+Tools,Pickaxe,Bronze Pickaxe,bronze_pickaxe,bronze_pickaxe.png,client/assets/icons/items/bronze_pickaxe.png,Bronze Pickaxe,no
+Tools,Pickaxe,Iron Pickaxe,iron_pickaxe,iron_pickaxe.png,client/assets/icons/items/iron_pickaxe.png,Iron Pickaxe,no
+Tools,Pickaxe,Mithril Pickaxe,mithril_pickaxe,mithril_pickaxe.png,client/assets/icons/items/mithril_pickaxe.png,Mithril Pickaxe,no
+Tools,Pickaxe,Steel Pickaxe,steel_pickaxe,steel_pickaxe.png,client/assets/icons/items/steel_pickaxe.png,Steel Pickaxe,no
+Weapons,Magic,Apprentice Wand,apprentice_wand,apprentice_wand.png,client/assets/icons/equipment/weapons/apprentice_wand.png,Apprentice Wand,no
+Weapons,Magic,Enchanted Staff,enchanted_staff,enchanted_staff.png,client/assets/icons/equipment/weapons/enchanted_staff.png,Enchanted Staff,no
+Weapons,Magic,Mage's Staff,mages_staff,mages_staff.png,client/assets/icons/equipment/weapons/mages_staff.png,Mage's Staff,no
+Weapons,Magic,Moonspun Wand,moonspun_wand,moonspun_wand.png,client/assets/icons/equipment/weapons/moonspun_wand.png,Moonspun Wand,no
+Weapons,Magic,Stardew Staff,stardew_staff,stardew_staff.png,client/assets/icons/equipment/weapons/stardew_staff.png,Stardew Staff,no
+Weapons,Melee,Adamantite Dagger,adamantite_dagger,adamantite_dagger.png,client/assets/icons/equipment/weapons/adamantite_dagger.png,Adamantite Dagger,no
+Weapons,Melee,Adamantite Sword,adamantite_sword,adamantite_sword.png,client/assets/icons/equipment/weapons/adamantite_sword.png,Adamantite Sword,no
+Weapons,Melee,Battle Axe,battle_axe,battle_axe.png,client/assets/icons/equipment/weapons/battle_axe.png,Battle Axe,no
+Weapons,Melee,Bronze Dagger,bronze_dagger,bronze_dagger.png,client/assets/icons/equipment/weapons/bronze_dagger.png,Bronze Dagger,no
+Weapons,Melee,Bronze Sword,bronze_sword,bronze_sword.png,client/assets/icons/equipment/weapons/bronze_sword.png,Bronze Sword,no
+Weapons,Melee,Halberd,halberd,halberd.png,client/assets/icons/equipment/weapons/halberd.png,Halberd,no
+Weapons,Melee,Iron Dagger,iron_dagger,iron_dagger.png,client/assets/icons/equipment/weapons/iron_dagger.png,Iron Dagger,no
+Weapons,Melee,Iron Sword,iron_sword,iron_sword.png,client/assets/icons/equipment/weapons/iron_sword.png,Iron Sword,no
+Weapons,Melee,Mace,mace,mace.png,client/assets/icons/equipment/weapons/mace.png,Mace,no
+Weapons,Melee,Mithril Dagger,mithril_dagger,mithril_dagger.png,client/assets/icons/equipment/weapons/mithril_dagger.png,Mithril Dagger,no
+Weapons,Melee,Mithril Sword,mithril_sword,mithril_sword.png,client/assets/icons/equipment/weapons/mithril_sword.png,Mithril Sword,no
+Weapons,Melee,Spear,spear,spear.png,client/assets/icons/equipment/weapons/spear.png,Spear,no
+Weapons,Melee,Steel Dagger,steel_dagger,steel_dagger.png,client/assets/icons/equipment/weapons/steel_dagger.png,Steel Dagger,no
+Weapons,Melee,Steel Sword,steel_sword,steel_sword.png,client/assets/icons/equipment/weapons/steel_sword.png,Steel Sword,no
+Weapons,Ranged,Maple Shortbow,maple_shortbow,maple_shortbow.png,client/assets/icons/equipment/weapons/maple_shortbow.png,Maple Shortbow,no
+Weapons,Ranged,Oak Shortbow,oak_shortbow,oak_shortbow.png,client/assets/icons/equipment/weapons/oak_shortbow.png,Oak Shortbow,no
+Weapons,Ranged,One-handed Crossbow,one_handed_crossbow,one_handed_crossbow.png,client/assets/icons/equipment/weapons/one_handed_crossbow.png,One-handed Crossbow,no
+Weapons,Ranged,Shortbow,shortbow,shortbow.png,client/assets/icons/equipment/weapons/shortbow.png,Shortbow,no
+Weapons,Ranged,Willow Shortbow,willow_shortbow,willow_shortbow.png,client/assets/icons/equipment/weapons/willow_shortbow.png,Willow Shortbow,no
+Weapons,Ranged,Yew Shortbow,yew_shortbow,yew_shortbow.png,client/assets/icons/equipment/weapons/yew_shortbow.png,Yew Shortbow,no
+Woodcutting,Logs,Maple Logs,maple_logs,maple_logs.png,client/assets/icons/logs/maple_logs.png,Maple Logs,no
+Woodcutting,Logs,Normal Logs,normal_logs,normal_logs.png,client/assets/icons/logs/normal_logs.png,Normal Logs,no
+Woodcutting,Logs,Oak Logs,oak_logs,oak_logs.png,client/assets/icons/logs/oak_logs.png,Oak Logs,no
+Woodcutting,Logs,Willow Logs,willow_logs,willow_logs.png,client/assets/icons/logs/willow_logs.png,Willow Logs,no
+Woodcutting,Logs,Yew Logs,yew_logs,yew_logs.png,client/assets/icons/logs/yew_logs.png,Yew Logs,no

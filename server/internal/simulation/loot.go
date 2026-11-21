@@ -282,6 +282,9 @@ func (w *World) applyPendingPickups() {
 		} else {
 			added = player.inventory.add(drop.ItemID, drop.Quantity)
 		}
+		if added {
+			player.lastPickupCompletedSequence = command.Sequence
+		}
 		if added && !drop.Infinite {
 			if respawn, exists := w.respawningDrops[command.DropID]; exists {
 				delete(w.respawningDrops, command.DropID)

@@ -79,10 +79,6 @@ func mustBuildRunecraftingAltars(definitions []runecraftingAltarDefinition) map[
 }
 
 func runecraftingAltar(definition runecraftingAltarDefinition) gatheringSpotDefinition {
-	resultRune := definition.RuneItem
-	if resultRune == ItemShadowRune {
-		resultRune = "shadow_rune"
-	}
 	return gatheringSpotDefinition{
 		GatheringSpotSnapshot: GatheringSpotSnapshot{
 			ID: definition.ID, Name: definition.Name, Skill: SkillRunecrafting,
@@ -92,7 +88,7 @@ func runecraftingAltar(definition runecraftingAltarDefinition) gatheringSpotDefi
 		ActionKind: timedActionProduction,
 		RewardItem: definition.RuneItem, RewardQuantity: definition.RewardQuantity, RewardXP: definition.RewardXP,
 		Interval: runecraftingInterval, Costs: []ItemCost{{ItemID: ItemBlankRune, Quantity: 1}},
-		ActiveResult: "runecrafting", RewardResult: "crafted_" + resultRune + "s",
+		ActiveResult: "runecrafting", RewardResult: "crafted_" + definition.RuneItem + "s",
 		MissingResult: "missing_runestones",
 	}
 }

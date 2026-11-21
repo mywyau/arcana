@@ -73,7 +73,7 @@ var _body_material: StandardMaterial3D
 var _rest_color: Color
 var _defeated: bool = false
 var _following_server_path: bool = false
-var _equipped_weapon: String = "sword"
+var _equipped_weapon: String = "iron_sword"
 var _equipped_armour: Dictionary = {}
 var _walk_time: float = 0.0
 var _equipment_materials: Dictionary = {}
@@ -343,7 +343,7 @@ func play_weapon_attack(target_position: Vector3) -> float:
 	if _equipped_weapon == "unarmed":
 		_play_unarmed_attack()
 		return 0.0
-	if _equipped_weapon == "bow" or _equipped_weapon.ends_with("_shortbow") or _equipped_weapon == "crossbow":
+	if _equipped_weapon == "shortbow" or _equipped_weapon.ends_with("_shortbow") or _equipped_weapon == "one_handed_crossbow":
 		return _play_bow_attack(target_position)
 	if _is_magic_focus_weapon(_equipped_weapon):
 		return _play_staff_attack(target_position)
@@ -357,7 +357,7 @@ func play_weapon_attack(target_position: Vector3) -> float:
 		_play_melee_attack(battle_axe_pivot, -55.0, 75.0, 0.24, 0.34)
 		return 0.0
 
-	if _equipped_weapon == "dagger" or _equipped_weapon.ends_with("_dagger"):
+	if _equipped_weapon.ends_with("_dagger"):
 		_play_dagger_stab()
 	else:
 		_play_sword_attack(0.16, 0.22)
@@ -433,8 +433,8 @@ func _play_sword_attack(forward_duration: float, return_duration: float) -> void
 func _play_bow_attack(target_position: Vector3) -> float:
 	if _attack_tween != null:
 		_attack_tween.kill()
-	var ranged_pivot: Node3D = crossbow_pivot if _equipped_weapon == "crossbow" else bow_pivot
-	var rest_angle: float = -25.0 if _equipped_weapon == "crossbow" else -10.0
+	var ranged_pivot: Node3D = crossbow_pivot if _equipped_weapon == "one_handed_crossbow" else bow_pivot
+	var rest_angle: float = -25.0 if _equipped_weapon == "one_handed_crossbow" else -10.0
 	ranged_pivot.rotation_degrees.z = rest_angle
 	_attack_tween = create_tween()
 	_attack_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -444,7 +444,7 @@ func _play_bow_attack(target_position: Vector3) -> float:
 
 	var arrow := MeshInstance3D.new()
 	var arrow_mesh := BoxMesh.new()
-	arrow_mesh.size = Vector3(0.045, 0.045, 0.36 if _equipped_weapon == "crossbow" else 0.55)
+	arrow_mesh.size = Vector3(0.045, 0.045, 0.36 if _equipped_weapon == "one_handed_crossbow" else 0.55)
 	var arrow_material := StandardMaterial3D.new()
 	arrow_material.albedo_color = Color(0.78, 0.58, 0.3)
 	arrow_material.roughness = 0.8
@@ -549,7 +549,7 @@ func set_weapon(weapon_id: String) -> void:
 			_attack_tween.kill()
 		sword_pivot.position = Vector3.ZERO
 	_equipped_weapon = weapon_id
-	var dagger_equipped: bool = weapon_id == "dagger" or weapon_id.ends_with("_dagger")
+	var dagger_equipped: bool = weapon_id.ends_with("_dagger")
 	var spear_equipped: bool = weapon_id == "spear"
 	_update_weapon_visibility()
 	_update_weapon_material()
@@ -558,7 +558,7 @@ func set_weapon(weapon_id: String) -> void:
 	hilt.scale = Vector3(0.75, 0.85, 0.85) if dagger_equipped else Vector3.ONE
 	sword_pivot.rotation_degrees = Vector3(-10.0, 0.0, 135.0)
 	battle_axe_pivot.scale = Vector3(1.0, 1.65, 1.0) if weapon_id == "halberd" else Vector3.ONE
-	staff_pivot.scale = Vector3(0.56, 0.56, 0.56) if weapon_id == "wand" or weapon_id.ends_with("_wand") else Vector3.ONE
+	staff_pivot.scale = Vector3(0.56, 0.56, 0.56) if weapon_id.ends_with("_wand") else Vector3.ONE
 
 
 func equipped_weapon() -> String:
@@ -601,15 +601,13 @@ func set_armour(equipped_armour: Dictionary) -> void:
 
 func _update_weapon_visibility() -> void:
 	var is_sword_or_dagger: bool = (
-		_equipped_weapon == "sword" or
-		_equipped_weapon == "dagger" or
 		_equipped_weapon == "spear" or
 		_equipped_weapon.ends_with("_sword") or
 		_equipped_weapon.ends_with("_dagger")
 	)
 	sword_pivot.visible = not _defeated and is_sword_or_dagger
-	bow_pivot.visible = not _defeated and (_equipped_weapon == "bow" or _equipped_weapon.ends_with("_shortbow"))
-	crossbow_pivot.visible = not _defeated and _equipped_weapon == "crossbow"
+	bow_pivot.visible = not _defeated and (_equipped_weapon == "shortbow" or _equipped_weapon.ends_with("_shortbow"))
+	crossbow_pivot.visible = not _defeated and _equipped_weapon == "one_handed_crossbow"
 	mace_pivot.visible = not _defeated and (_equipped_weapon == "mace" or _equipped_weapon.ends_with("_mace"))
 	battle_axe_pivot.visible = not _defeated and (_equipped_weapon in ["battle_axe", "halberd"] or _equipped_weapon.ends_with("_battle_axe"))
 	staff_pivot.visible = not _defeated and _is_magic_focus_weapon(_equipped_weapon)
@@ -623,7 +621,7 @@ func _update_weapon_material() -> void:
 
 
 func _is_magic_focus_weapon(weapon_id: String) -> bool:
-	return weapon_id == "wand" or weapon_id == "staff" or weapon_id.ends_with("_wand") or weapon_id.ends_with("_staff")
+	return weapon_id.ends_with("_wand") or weapon_id.ends_with("_staff")
 
 
 func _is_tiered_item(item_id: String, item_suffix: String) -> bool:
@@ -640,7 +638,7 @@ func _is_tiered_item(item_id: String, item_suffix: String) -> bool:
 func _material_for_item(item_id: String) -> StandardMaterial3D:
 	var tier: String = "training"
 	var colour: Color = TRAINING_COLOUR
-	if item_id.begins_with("bronze_") or item_id == "dagger":
+	if item_id.begins_with("bronze_"):
 		tier = "bronze"
 		colour = BRONZE_COLOUR
 	elif item_id.begins_with("steel_"):
@@ -655,7 +653,7 @@ func _material_for_item(item_id: String) -> StandardMaterial3D:
 	elif item_id.begins_with("rune_"):
 		tier = "rune"
 		colour = RUNE_COLOUR
-	elif item_id.begins_with("iron_") or item_id in ["sword", "mace", "battle_axe"]:
+	elif item_id.begins_with("iron_") or item_id in ["mace", "battle_axe"]:
 		tier = "iron"
 		colour = IRON_COLOUR
 	if _equipment_materials.has(tier):

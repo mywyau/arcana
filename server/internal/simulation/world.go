@@ -136,6 +136,8 @@ type PlayerSnapshot struct {
 	LastBankSequence             uint64
 	LastMerchantSequence         uint64
 	LastPickupSequence           uint64
+	LastPickupCompletedSequence  uint64
+	AlchemyConversions           uint64
 	LastDropSequence             uint64
 	LastInventoryMoveSequence    uint64
 	LastConsumeSequence          uint64
@@ -241,6 +243,8 @@ type playerState struct {
 	lastBankSequence             uint64
 	lastMerchantSequence         uint64
 	lastPickupSequence           uint64
+	lastPickupCompletedSequence  uint64
+	alchemyConversions           uint64
 	lastDropSequence             uint64
 	lastInventoryMoveSequence    uint64
 	protectedEquipment           map[string]bool
@@ -998,6 +1002,8 @@ func snapshotPublicPlayer(player *playerState) PlayerSnapshot {
 }
 
 func populatePrivatePlayerSnapshot(snapshot *PlayerSnapshot, player *playerState) {
+	snapshot.LastPickupCompletedSequence = player.lastPickupCompletedSequence
+	snapshot.AlchemyConversions = player.alchemyConversions
 	snapshot.CombatStats = derivedCombatStats(player)
 	snapshot.Inventory = snapshotInventory(player.inventory)
 	snapshot.InventoryRevision = player.inventory.revision

@@ -9,10 +9,10 @@ import (
 func TestSupplyChestsAreSplitAndDoNotOverlap(t *testing.T) {
 	wantIDs := map[string]bool{
 		TestMeleeChestID: true, TestRangedChestID: true, TestMagicChestID: true,
-		TestOresChestID: true, TestBarsChestID: true, TestToolsChestID: true,
+		TestOresChestID: true, TestWoodcuttingChestID: true, TestToolsChestID: true,
 		TestHerbsChestID: true, TestCraftingChestID: true, TestFoodChestID: true,
-		TestBossRewardsChestID: true,
-		TestSpicesChestID:      true, TestSecondariesChestID: true, TestMushroomsChestID: true, TestPotionsChestID: true,
+		TestBossRewardsChestID: true, TestFletchingChestID: true,
+		TestSpicesChestID: true, TestSecondariesChestID: true, TestMushroomsChestID: true, TestPotionsChestID: true,
 	}
 	if len(testSupplyChests) != len(wantIDs) {
 		t.Fatalf("test supply chest count = %d, want %d", len(testSupplyChests), len(wantIDs))

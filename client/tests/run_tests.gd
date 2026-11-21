@@ -44,6 +44,7 @@ func _run() -> void:
 	await _test_hit_splats_and_minimap_movement_facing()
 	_test_combat_supply_feedback()
 	await _test_action_rejection_feedback()
+	await _test_world_sound_cues()
 	await _test_xp_tracker_supports_overlapping_drops()
 	await _test_consumable_slot_shows_authoritative_cooldown()
 	await _test_alchemy_casts_from_one_slot()
@@ -485,6 +486,15 @@ func _test_snapshot_deltas_preserve_unchanged_public_state(main: Node) -> void:
 		"food cooldown does not appear on potions",
 	)
 
+	var effects := main.get_node("SoundEffects") as SoundEffects
+	var before: int = effects.get("_next_voice")
+	var local := {"id": "local", "position": {"x": 0, "y": 0, "z": 0}, "gathering_result": "caught_raw_trout"}
+	for revision: int in [3, 3, 4]:
+		local["gathering_revision"] = revision
+		main.call("_on_snapshot_received", {"players": [local]})
+	_check(int(effects.get("_next_voice")) == (before + 2) % SoundEffects.VOICE_COUNT,
+		"two successive catches play twice and an unchanged snapshot stays silent")
+
 
 func _test_duplicate_login_submission_is_blocked() -> void:
 	var gate: AuthGate = AUTH_GATE_SCENE.instantiate()
@@ -691,7 +701,7 @@ func _test_combat_supply_feedback() -> void:
 	main._update_combat_supply_warning()
 	main._update_combat_supply_warning()
 	_check(main._game_messages.size() == 1 and main._game_messages[0].error and "arrows" in main._combat_supply_warning, "a blocked bow reports arrows once across repeated snapshots")
-	main._equipped_weapon = "crossbow"
+	main._equipped_weapon = "one_handed_crossbow"
 	main._update_combat_supply_warning()
 	_check("bolts" in main._combat_supply_warning, "a blocked crossbow reports bolts")
 	main._selected_spell = "fire_bolt"
@@ -711,6 +721,41 @@ func _test_combat_supply_feedback() -> void:
 	main._update_combat_supply_warning()
 	_check(main._combat_supply_warning.is_empty() and main._game_messages.size() == 3, "leaving combat suppresses stale supply errors")
 	main.free()
+
+
+func _test_world_sound_cues() -> void:
+	var effects := SoundEffects.new()
+	root.add_child(effects)
+	await process_frame
+	var voice: AudioStreamPlayer = effects.get_node("Voice1")
+	effects.observe_confirmations({"last_pickup_completed_sequence": 1})
+	effects.observe_confirmations({"last_pickup_completed_sequence": 1, "last_pickup_sequence": 2})
+	_check(voice.stream == null, "joining or approaching loot is silent")
+	effects.observe_confirmations({"last_pickup_completed_sequence": 2})
+	_check(voice.stream == SoundEffects.CUES[&"loot_pickup"], "confirmed pickup plays its clip")
+	effects.observe_confirmations({"last_pickup_completed_sequence": 2})
+	var next: AudioStreamPlayer = effects.get_node("Voice2")
+	_check(next.stream == null, "duplicate snapshot does not replay loot")
+	effects.play_boss_transition({"telegraph_type": "arrow_volley_1", "telegraph_impact_pulse": 5}, {"target_id": "local"}, 5)
+	_check(next.stream == SoundEffects.CUES[&"boss_volley"], "resolved volley plays even when the player dodges")
+	var pond := Node3D.new()
+	root.add_child(pond)
+	effects.update_ambience(Vector3.ZERO, {"pond": {"station": "fishing"}}, {"pond": pond}, {})
+	var loops: Dictionary = effects.get("_ambient_voices")
+	var water := loops[&"water_bed"] as AudioStreamPlayer
+	_check(water.playing and (water.stream as AudioStreamMP3).loop, "nearby water uses a looping ambience")
+	effects.update_ambience(Vector3(25, 0, 0), {"pond": {"station": "fishing"}}, {"pond": pond}, {})
+	_check(not water.playing, "water stops beyond hearing distance")
+	effects.reset_world_audio()
+	effects.observe_confirmations({"last_gem_cut_sequence": 18})
+	_check((effects.get_node("Voice3") as AudioStreamPlayer).stream == null, "reconnecting seeds confirmations silently")
+	pond.free()
+	for child in effects.get_children():
+		if child is AudioStreamPlayer:
+			child.stop()
+			child.stream = null
+	effects.free()
+	await process_frame
 
 
 func _test_action_rejection_feedback() -> void:
@@ -963,6 +1008,9 @@ func _test_inventory_hud_compact_layout() -> void:
 		inventory_hud.size.x <= 520.0 and inventory_hud.size.y <= 500.0,
 		"inventory HUD has a smaller default footprint",
 	)
+	var bank := main.get_node("UI/BankHUD") as PanelContainer
+	var bank_grid := bank.get_node("Margin/VBox/ContentScroll/Grid") as GridContainer
+	_check(bank.size.x == 760 and bank_grid.columns == 9, "bank window fits nine compact slots per row")
 	var shared_panel_size := inventory_hud.size
 	var shared_panels_match := true
 	for panel_name: String in [
@@ -1016,15 +1064,40 @@ func _test_protection_and_bank_controls() -> void:
 	var grid := GridContainer.new()
 	for child: Control in [expand, title, hint, summary, grid]:
 		layout.add_child(child)
-	controller.configure(panel, title, hint, summary, expand, grid, IconCatalog.ITEMS, IconCatalog.EMPTY_SLOT)
+	controller.configure(panel, title, hint, summary, expand, grid, IconCatalog.ITEMS, IconCatalog.EMPTY_SLOT, {"sapphire_amulet": "neck", "apprentice_robe_top": "body"})
 	var deposits: Array = []
 	controller.deposit_all_requested.connect(func(equipment: bool) -> void: deposits.append(equipment))
 	controller.show_personal([], 1, 0, 0)
 	for button: Button in controller._deposit_buttons.get_children():
 		button.pressed.emit()
 	_check(deposits == [false, true], "personal bank offers separate inventory and worn equipment deposits")
-	controller.show_test_supply("Tools", [])
+	var supplies: Array[Dictionary] = [
+		{"item_id": "air_rune", "quantity": 50, "drop_id": "air"},
+		{"item_id": "sapphire_amulet", "quantity": 1, "drop_id": "amulet"},
+		{"item_id": "mages_staff", "drop_id": "mages_staff"}, {"item_id": "apprentice_robe_top", "drop_id": "robe"},
+	]
+	controller.show_test_supply("test_magic_chest", "Magic", supplies, true)
+	_check(grid.get_child(0).custom_minimum_size == Vector2(72, 64), "supply slots use the compact chest dimensions")
+	var tabs := controller._supply_tabs
+	var names: Array[String] = []
+	for index in tabs.tab_count:
+		names.append(tabs.get_tab_title(index))
+	_check(names == ["All", "Amulets", "Armour", "Runes", "Weapons"], "magic supplies have distinct gear, amulet and rune tabs")
+	tabs.current_tab = names.find("Runes")
+	_check(grid.get_child(0).visible and not grid.get_child(1).visible, "Runes tab filters the supply grid")
+	var taken: Array[String] = []
+	controller.supply_requested.connect(func(drop_id: String) -> void: taken.append(drop_id))
+	grid.get_child(0).pressed.emit()
+	_check(taken == ["air"], "filtered supply pickup uses the original drop ID")
+	supplies.append({"item_id": "fire_rune", "drop_id": "fire"})
+	controller.show_test_supply("test_magic_chest", "Magic", supplies)
+	_check(tabs.get_tab_title(tabs.current_tab) == "Runes" and summary.text == "2 supplies", "stock refresh preserves the selected filter")
+	controller.show_test_supply("test_ores_chest", "Ores", [{"item_id": "iron_ore"}, {"item_id": "iron_bar"}, {"item_id": "uncut_diamond"}], true)
+	_check(tabs.current_tab == 0 and tabs.tab_count == 4, "ore chest opens on All with separate ores, bars and gems")
+	_check(controller._supply_category("test_food_chest", "raw_trout") == "Raw Fish" and controller._supply_category("test_food_chest", "cooked_trout") == "Cooked Fish" and controller._supply_category("test_food_chest", "raw_beef") == "Other Ingredients", "food separates fish from other ingredients")
 	_check(not controller._deposit_buttons.visible, "test chests hide personal bank deposit controls")
+	controller.show_personal([], 1, 0, 0)
+	_check(not tabs.visible and grid.get_child_count() == 1, "personal bank restores its grid without supply filters")
 	controller.free()
 	panel.free()
 
@@ -1052,7 +1125,13 @@ func _test_equipment_details_only_show_equipment_bonuses() -> void:
 	})
 	var offence: String = str(main.call("_detailed_offence_text"))
 	var defence: String = str(main.call("_detailed_defence_text"))
-	_check(offence.contains("[img=18x18]") and defence.contains("fire_rune.png") and defence.contains("health.png"), "equipment details pair bonus values with skill and element icons")
+	var fire_rune: Texture2D = IconCatalog.ITEMS["fire_rune"]
+	var vitality: Texture2D = IconCatalog.SKILLS["Vitality"]
+	_check(
+		offence.contains("[img=18x18]") and defence.contains(fire_rune.resource_path)
+			and defence.contains(vitality.resource_path),
+		"equipment details pair bonus values with skill and element icons",
+	)
 	var details_panel := main.get_node("UI/CombatStatsHUD") as Control
 	_check(
 		offence.contains("[table=3]") and offence.contains("GEAR ACCURACY")
@@ -1110,12 +1189,12 @@ func _test_skill_guides_show_authoritative_unlock_levels() -> void:
 	var main: Node = MAIN_SCENE.instantiate()
 	main.call("_on_skill_guide_received", [
 		{"id": "oak", "skill": "woodcutting", "category": "gathering", "action": "Cut", "name": "Oak Tree", "required_level": 5},
-		{"id": "staff", "skill": "magic", "category": "weapons", "action": "Wield", "name": "Mage Staff", "required_level": 10},
+		{"id": "mages_staff", "skill": "magic", "category": "weapons", "action": "Wield", "name": "Mage Staff", "required_level": 10},
 		{"id": "robe", "skill": "magic", "category": "armour", "action": "Wear", "name": "Mage Robe", "required_level": 5},
 	])
 	main.set("_production_recipes", {"fletching": [
 		{"name": "Unstrung Shortbow", "required_level": 1, "reward_item": "unstrung_shortbow"},
-		{"name": "Shortbow", "required_level": 1, "reward_item": "bow"},
+		{"name": "Shortbow", "required_level": 1, "reward_item": "shortbow"},
 		{"name": "Unstrung Oak Shortbow", "required_level": 2, "reward_item": "unstrung_oak_shortbow"},
 		{"name": "Oak Shortbow", "required_level": 2, "reward_item": "oak_shortbow"},
 		{"name": "20 Iron Arrows", "required_level": 2, "reward_item": "iron_arrow"},

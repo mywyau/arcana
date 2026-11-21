@@ -5,6 +5,16 @@ import (
 	"testing"
 )
 
+func TestItemIDsMatchCatalogueNames(t *testing.T) {
+	normalize := strings.NewReplacer("'", "", " ", "_", "-", "_")
+	for id, item := range itemCatalog {
+		want := normalize.Replace(strings.ToLower(item.Name))
+		if id != want {
+			t.Errorf("%s uses item ID %q, want %q", item.Name, id, want)
+		}
+	}
+}
+
 func TestItemCatalogContainsExistingGameplayItems(t *testing.T) {
 	tests := []struct {
 		itemID string
@@ -243,7 +253,7 @@ func TestItemCatalogContainsExistingGameplayItems(t *testing.T) {
 	}
 }
 
-func TestRenamedHerbsKeepPersistedItemIDs(t *testing.T) {
+func TestHerbCatalogueNames(t *testing.T) {
 	tests := []struct {
 		id   string
 		name string
@@ -259,9 +269,9 @@ func TestRenamedHerbsKeepPersistedItemIDs(t *testing.T) {
 	}
 }
 
-func TestRunestoneKeepsPersistedBlankRuneID(t *testing.T) {
+func TestRunestoneCatalogueID(t *testing.T) {
 	definition, exists := itemDefinition(ItemBlankRune)
-	if !exists || definition.ID != "blank_rune" || definition.Name != "Runestone" {
+	if !exists || definition.ID != "runestone" || definition.Name != "Runestone" {
 		t.Fatalf("runestone definition = %+v, %t", definition, exists)
 	}
 }

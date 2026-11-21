@@ -593,7 +593,7 @@ func TestSnapshotMessageIncludesCombatEvents(t *testing.T) {
 			Inventory: simulation.InventorySnapshot{
 				Capacity: 8,
 				Items: []simulation.InventoryItem{{
-					Slot: 0, ItemID: "sword", Quantity: 1,
+					Slot: 0, ItemID: "iron_sword", Quantity: 1,
 				}},
 			},
 			Skills: []simulation.SkillSnapshot{{
@@ -632,7 +632,7 @@ func TestSnapshotMessageIncludesCombatEvents(t *testing.T) {
 	player := message.Players[0]
 	if player.Health != 40 || player.MaximumHealth != 100 || player.Prayer != 70 || player.MaximumPrayer != 100 ||
 		!player.Defeated || player.RespawnAtPulse != 20 ||
-		player.EquippedWeapon != "dagger" || player.EquippedSpellbook != "standard_spellbook" ||
+		player.EquippedWeapon != "bronze_dagger" || player.EquippedSpellbook != "standard_spellbook" ||
 		player.ActiveSpellbook != "standard" || player.LastEquipmentSequence != 3 || player.LastEquipmentPulse != 11 ||
 		player.CombatStyle != "stab" || player.LastCombatStyleSequence != 4 ||
 		len(player.ActivePrayers) != 1 || player.ActivePrayers[0] != "evasion" ||
@@ -643,11 +643,11 @@ func TestSnapshotMessageIncludesCombatEvents(t *testing.T) {
 		t.Fatalf("player spell state = %+v", player)
 	}
 	if player.Inventory.Capacity != 8 || len(player.Inventory.Items) != 1 ||
-		player.Inventory.Items[0].Slot != 0 || player.Inventory.Items[0].ItemID != "sword" ||
+		player.Inventory.Items[0].Slot != 0 || player.Inventory.Items[0].ItemID != "iron_sword" ||
 		player.Inventory.Items[0].Quantity != 1 {
 		t.Fatalf("player inventory = %+v", player.Inventory)
 	}
-	if player.CombatStats.Weapon != "dagger" || player.CombatStats.Style != "stab" || player.CombatStats.Spell != "wind_bolt" ||
+	if player.CombatStats.Weapon != "bronze_dagger" || player.CombatStats.Style != "stab" || player.CombatStats.Spell != "wind_bolt" ||
 		player.CombatStats.AccuracySkill != "attack" || player.CombatStats.AccuracyLevel != 2 ||
 		player.CombatStats.WeaponAccuracyBonus != 14 || player.CombatStats.StyleAccuracyBonus != 2 || player.CombatStats.SpellAccuracyBonus != 10 || player.CombatStats.PrayerHitChanceBonus != 0.05 ||
 		player.CombatStats.TotalAccuracy != 18 || player.CombatStats.DamageSkill != "strength" ||
@@ -879,19 +879,21 @@ func TestSnapshotMessageOmitsRemotePrivateState(t *testing.T) {
 			Capacity: simulation.BankCapacity,
 			Items:    []simulation.InventoryItem{{Slot: 0, ItemID: simulation.ItemAirRune, Quantity: 50}},
 		},
-		CombatStats:               simulation.CombatStatsSnapshot{TotalAccuracy: 12},
-		CombatMatchup:             simulation.CombatMatchupSnapshot{TargetID: "dummy", PlayerHitChance: 0.75},
-		Skills:                    []simulation.SkillSnapshot{{ID: simulation.SkillAttack, Level: 10}},
-		SkillsRevision:            4,
-		CombatBoostsRevision:      5,
-		BrewingRevision:           6,
-		FletchingRevision:         7,
-		GatheringRevision:         8,
-		LastDropSequence:          11,
-		LastInventoryMoveSequence: 12,
-		LastGemCutSequence:        13,
-		LastFireSequence:          14,
-		LastDebugSkillSequence:    15,
+		CombatStats:                 simulation.CombatStatsSnapshot{TotalAccuracy: 12},
+		CombatMatchup:               simulation.CombatMatchupSnapshot{TargetID: "dummy", PlayerHitChance: 0.75},
+		Skills:                      []simulation.SkillSnapshot{{ID: simulation.SkillAttack, Level: 10}},
+		SkillsRevision:              4,
+		CombatBoostsRevision:        5,
+		BrewingRevision:             6,
+		FletchingRevision:           7,
+		GatheringRevision:           8,
+		LastDropSequence:            11,
+		LastInventoryMoveSequence:   12,
+		LastGemCutSequence:          13,
+		LastFireSequence:            14,
+		LastDebugSkillSequence:      15,
+		LastPickupCompletedSequence: 16,
+		AlchemyConversions:          17,
 	}
 	localPlayer := privatePlayer
 	localPlayer.ID = "player-one"
@@ -906,7 +908,8 @@ func TestSnapshotMessageOmitsRemotePrivateState(t *testing.T) {
 		local.AmmunitionPouch == nil || local.RingRack == nil || local.RunePouch == nil ||
 		len(local.Skills) != 1 || local.LastDropSequence != 11 ||
 		local.LastInventoryMoveSequence != 12 || local.LastGemCutSequence != 13 ||
-		local.LastFireSequence != 14 || local.LastDebugSkillSequence != 15 {
+		local.LastFireSequence != 14 || local.LastDebugSkillSequence != 15 ||
+		local.LastPickupCompletedSequence != 16 || local.AlchemyConversions != 17 {
 		t.Fatalf("local private state is incomplete: %+v", local)
 	}
 	remote := message.Players[1]
@@ -917,7 +920,7 @@ func TestSnapshotMessageOmitsRemotePrivateState(t *testing.T) {
 	}
 	if remote.Position.X != 2 || remote.Position.Z != 3 || remote.Speed != 7 ||
 		remote.CombatTarget != "dummy" || remote.Health != 40 || remote.MaximumHealth != 100 ||
-		!remote.Defeated || remote.RespawnAtPulse != 50 || remote.EquippedWeapon != "dagger" ||
+		!remote.Defeated || remote.RespawnAtPulse != 50 || remote.EquippedWeapon != "bronze_dagger" ||
 		remote.EquippedArmour["head"] != simulation.ItemIronHelm || remote.CombatLevel != 12 {
 		t.Fatalf("remote public state is incomplete: %+v", remote)
 	}
@@ -934,7 +937,7 @@ func TestSnapshotMessageOmitsRemotePrivateState(t *testing.T) {
 		"inventory", "bank", "combat_stats", "combat_matchup", "ammunition_pouch",
 		"ring_rack", "rune_pouch", "skills", "skills_revision", "active_combat_boosts", "combat_boosts_revision",
 		"last_drop_sequence", "last_inventory_move_sequence", "last_gem_cut_sequence",
-		"last_fire_sequence", "last_debug_skill_sequence",
+		"last_fire_sequence", "last_debug_skill_sequence", "last_pickup_completed_sequence", "alchemy_conversions",
 		"destination", "path", "last_command_sequence", "last_command_tick", "navigation_location",
 		"last_action_sequence", "last_action_pulse", "last_action_result", "next_attack_pulse",
 		"auto_approaching", "auto_picking_up", "prayer", "maximum_prayer",

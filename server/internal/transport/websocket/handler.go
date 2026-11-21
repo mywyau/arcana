@@ -1493,6 +1493,8 @@ func populateLocalPlayerMessage(message *protocol.PlayerSnapshot, player simulat
 	message.LastBankSequence = player.LastBankSequence
 	message.LastMerchantSequence = player.LastMerchantSequence
 	message.LastPickupSequence = player.LastPickupSequence
+	message.LastPickupCompletedSequence = player.LastPickupCompletedSequence
+	message.AlchemyConversions = player.AlchemyConversions
 	message.LastConsumeSequence = player.LastConsumeSequence
 	message.NextFoodConsumePulse = player.NextFoodConsumePulse
 	message.NextPotionConsumePulse = player.NextPotionConsumePulse

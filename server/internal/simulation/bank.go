@@ -11,7 +11,8 @@ const (
 	TestRangedChestID        = "test_ranged_chest"
 	TestMagicChestID         = "test_magic_chest"
 	TestOresChestID          = "test_ores_chest"
-	TestBarsChestID          = "test_bars_chest"
+	TestWoodcuttingChestID   = "test_woodcutting_chest"
+	TestFletchingChestID     = "test_fletching_chest"
 	TestToolsChestID         = "test_tools_chest"
 	TestHerbsChestID         = "test_herbs_chest"
 	TestCraftingChestID      = "test_crafting_chest"
@@ -41,16 +42,17 @@ var testSupplyChests = []BankChestSnapshot{
 	{ID: TestRangedChestID, Name: "Ranged Test Chest", Position: Position{X: 0, Z: -35}, Range: bankInteractionRange},
 	{ID: TestMagicChestID, Name: "Magic Test Chest", Position: Position{X: 6, Z: -35}, Range: bankInteractionRange},
 	{ID: TestOresChestID, Name: "Ores Test Chest", Position: Position{X: -6, Z: -41}, Range: bankInteractionRange},
-	{ID: TestBarsChestID, Name: "Bars Test Chest", Position: Position{X: 0, Z: -41}, Range: bankInteractionRange},
+	{ID: TestWoodcuttingChestID, Name: "Woodcutting Test Chest", Position: Position{X: 0, Z: -41}, Range: bankInteractionRange},
 	{ID: TestToolsChestID, Name: "Tools Test Chest", Position: Position{X: 6, Z: -41}, Range: bankInteractionRange},
 	{ID: TestHerbsChestID, Name: "Herbs Test Chest", Position: Position{X: -6, Z: -47}, Range: bankInteractionRange},
-	{ID: TestCraftingChestID, Name: "Crafting Test Chest", Position: Position{X: 0, Z: -47}, Range: bankInteractionRange},
+	{ID: TestCraftingChestID, Name: "Gems & Jewellery Test Chest", Position: Position{X: 0, Z: -47}, Range: bankInteractionRange},
 	{ID: TestFoodChestID, Name: "Food Test Chest", Position: Position{X: 6, Z: -47}, Range: bankInteractionRange},
 	{ID: TestBossRewardsChestID, Name: "Boss Rewards Test Chest", Position: Position{X: 12, Z: -35}, Range: bankInteractionRange},
 	{ID: TestSpicesChestID, Name: "Spices Test Chest", Position: Position{X: -12, Z: -53}, Range: bankInteractionRange},
 	{ID: TestSecondariesChestID, Name: "Secondaries Test Chest", Position: Position{X: -6, Z: -53}, Range: bankInteractionRange},
 	{ID: TestMushroomsChestID, Name: "Mushrooms Test Chest", Position: Position{X: 0, Z: -53}, Range: bankInteractionRange},
 	{ID: TestPotionsChestID, Name: "Potions Test Chest", Position: Position{X: 6, Z: -53}, Range: bankInteractionRange},
+	{ID: TestFletchingChestID, Name: "Fletching Test Chest", Position: Position{X: 12, Z: -41}, Range: bankInteractionRange},
 }
 
 var (
@@ -58,7 +60,7 @@ var (
 	TestRangedChestPosition      = testSupplyChests[1].Position
 	TestMagicChestPosition       = testSupplyChests[2].Position
 	TestOresChestPosition        = testSupplyChests[3].Position
-	TestBarsChestPosition        = testSupplyChests[4].Position
+	TestWoodcuttingChestPosition = testSupplyChests[4].Position
 	TestToolsChestPosition       = testSupplyChests[5].Position
 	TestHerbsChestPosition       = testSupplyChests[6].Position
 	TestCraftingChestPosition    = testSupplyChests[7].Position
@@ -68,6 +70,7 @@ var (
 	TestSecondariesChestPosition = testSupplyChests[11].Position
 	TestMushroomsChestPosition   = testSupplyChests[12].Position
 	TestPotionsChestPosition     = testSupplyChests[13].Position
+	TestFletchingChestPosition   = testSupplyChests[14].Position
 )
 
 type BankChestSnapshot struct {

@@ -138,13 +138,12 @@ func main() {
 		{simulation.ItemUncutOpal, 10}, {simulation.ItemUncutTopaz, 10},
 		{simulation.ItemUncutAquamarine, 10},
 		{simulation.ItemUncutAmethyst, 10}, {simulation.ItemUncutOnyx, 10},
-	}
-	barsSupplies := []testSupply{
 		{simulation.ItemBronzeBar, 20}, {simulation.ItemIronBar, 20},
 		{simulation.ItemMithrilBar, 20}, {simulation.ItemGoldBar, 20},
 		{simulation.ItemSteelBar, 20}, {simulation.ItemSilverBar, 20}, {simulation.ItemAdamantiteBar, 20},
 	}
 	toolsSupplies := []testSupply{
+		{simulation.ItemThread, 50}, {simulation.ItemFlax, 25}, {simulation.ItemLeather, 25},
 		{simulation.ItemBronzePickaxe, 1}, {simulation.ItemIronPickaxe, 1},
 		{simulation.ItemSteelPickaxe, 1}, {simulation.ItemMithrilPickaxe, 1},
 		{simulation.ItemBronzeAxe, 1}, {simulation.ItemIronAxe, 1},
@@ -169,6 +168,7 @@ func main() {
 		{simulation.ItemStarwort, 10}, {simulation.ItemWhisperweed, 10},
 	}
 	secondariesSupplies := []testSupply{
+		{simulation.ItemBones, 25},
 		{simulation.ItemVialOfWater, 25},
 		{simulation.ItemSacredDust, 25}, {simulation.ItemFishOil, 25},
 		{simulation.ItemPineResin, 25}, {simulation.ItemPearlscale, 25}, {simulation.ItemHollowMarrow, 25},
@@ -187,15 +187,18 @@ func main() {
 	craftingSupplies := []testSupply{
 		{simulation.ItemRubyRing, 1}, {simulation.ItemEmeraldRing, 1},
 		{simulation.ItemSapphireRing, 1}, {simulation.ItemDiamondRing, 1},
-		{simulation.ItemThread, 50}, {simulation.ItemFlax, 25}, {simulation.ItemBowstring, 50}, {simulation.ItemFeathers, 200},
-		{simulation.ItemBronzeArrowTips, 200}, {simulation.ItemIronArrowTips, 200},
-		{simulation.ItemSteelArrowTips, 200}, {simulation.ItemMithrilArrowTips, 200}, {simulation.ItemAdamantiteArrowTips, 200},
-		{simulation.ItemNormalLogs, 10}, {simulation.ItemOakLogs, 10}, {simulation.ItemWillowLogs, 10},
-		{simulation.ItemMapleLogs, 10}, {simulation.ItemYewLogs, 10},
-		{simulation.ItemBones, 25}, {simulation.ItemLeather, 25}, {simulation.ItemCoins, 1000},
 		{simulation.ItemSapphire, 10}, {simulation.ItemEmerald, 10}, {simulation.ItemRuby, 10}, {simulation.ItemDiamond, 10},
 		{simulation.ItemOpal, 10}, {simulation.ItemTopaz, 10}, {simulation.ItemAmethyst, 10}, {simulation.ItemOnyx, 10},
 		{simulation.ItemAquamarine, 10},
+	}
+	fletchingSupplies := []testSupply{
+		{simulation.ItemBowstring, 50}, {simulation.ItemFeathers, 200}, {simulation.ItemArrowShafts, 200},
+		{simulation.ItemBronzeArrowTips, 200}, {simulation.ItemIronArrowTips, 200},
+		{simulation.ItemSteelArrowTips, 200}, {simulation.ItemMithrilArrowTips, 200}, {simulation.ItemAdamantiteArrowTips, 200},
+	}
+	woodcuttingSupplies := []testSupply{
+		{simulation.ItemNormalLogs, 10}, {simulation.ItemOakLogs, 10}, {simulation.ItemWillowLogs, 10},
+		{simulation.ItemMapleLogs, 10}, {simulation.ItemYewLogs, 10},
 	}
 	foodSupplies := []testSupply{
 		{simulation.ItemEmberhornCarrot, 10},
@@ -211,6 +214,7 @@ func main() {
 		{simulation.ItemRawLobster, 10}, {simulation.ItemCookedLobster, 10},
 	}
 	bossRewardSupplies := []testSupply{
+		{simulation.ItemCoins, 1000},
 		{simulation.ItemRingOfMight, 1},
 		{simulation.ItemRingOfMarksmanship, 1},
 		{simulation.ItemRingOfSorcery, 1},
@@ -226,7 +230,8 @@ func main() {
 		{simulation.TestRangedChestPosition, rangedSupplies},
 		{simulation.TestMagicChestPosition, magicSupplies},
 		{simulation.TestOresChestPosition, oresSupplies},
-		{simulation.TestBarsChestPosition, barsSupplies},
+		{simulation.TestWoodcuttingChestPosition, woodcuttingSupplies},
+		{simulation.TestFletchingChestPosition, fletchingSupplies},
 		{simulation.TestToolsChestPosition, toolsSupplies},
 		{simulation.TestHerbsChestPosition, herbsSupplies},
 		{simulation.TestSpicesChestPosition, spicesSupplies},

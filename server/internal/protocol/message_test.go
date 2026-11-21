@@ -7,7 +7,7 @@ import (
 )
 
 func TestDecodeAuthenticateMessage(t *testing.T) {
-	message, err := DecodeClientMessage([]byte(`{"type":"authenticate","guest_token":"token","protocol_version":15,"client_version":"0.1.0-beta"}`))
+	message, err := DecodeClientMessage([]byte(`{"type":"authenticate","guest_token":"token","protocol_version":16,"client_version":"0.1.0-beta"}`))
 	if err != nil {
 		t.Fatalf("DecodeClientMessage() returned an unexpected error: %v", err)
 	}
@@ -109,11 +109,11 @@ func TestDecodeDisengageMessage(t *testing.T) {
 }
 
 func TestDecodeEquipItemMessage(t *testing.T) {
-	message, err := DecodeClientMessage([]byte(`{"type":"equip_item","sequence":4,"item_id":"dagger"}`))
+	message, err := DecodeClientMessage([]byte(`{"type":"equip_item","sequence":4,"item_id":"bronze_dagger"}`))
 	if err != nil {
 		t.Fatalf("DecodeClientMessage() returned an unexpected error: %v", err)
 	}
-	if message.Type != MessageEquipItem || message.Sequence != 4 || message.ItemID != "dagger" {
+	if message.Type != MessageEquipItem || message.Sequence != 4 || message.ItemID != "bronze_dagger" {
 		t.Fatalf("DecodeClientMessage() = %+v", message)
 	}
 }
@@ -139,7 +139,7 @@ func TestDecodeConsumeItemMessage(t *testing.T) {
 }
 
 func TestDecodeBrewMessage(t *testing.T) {
-	message, err := DecodeClientMessage([]byte(`{"type":"brew","sequence":7,"item_ids":["vial_of_water","sunleaf","sacred_dust"]}`))
+	message, err := DecodeClientMessage([]byte(`{"type":"brew","sequence":7,"item_ids":["vial_of_water","dawnpetal","sacred_dust"]}`))
 	if err != nil {
 		t.Fatalf("DecodeClientMessage() returned an unexpected error: %v", err)
 	}

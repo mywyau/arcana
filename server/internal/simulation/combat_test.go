@@ -932,7 +932,7 @@ func TestStaffStylesUseProjectileStyleTradeoffs(t *testing.T) {
 }
 
 func TestTwoHandedBowUnequipsShieldWhileCrossbowKeepsIt(t *testing.T) {
-	t.Run("bow", func(t *testing.T) {
+	t.Run("shortbow", func(t *testing.T) {
 		world := newCombatTestWorld()
 		mustAddPlayer(t, world, "player-one", Position{}, 4)
 		player := world.players["player-one"]
@@ -954,7 +954,7 @@ func TestTwoHandedBowUnequipsShieldWhileCrossbowKeepsIt(t *testing.T) {
 		}
 	})
 
-	t.Run("crossbow", func(t *testing.T) {
+	t.Run("one_handed_crossbow", func(t *testing.T) {
 		world := newCombatTestWorld()
 		mustAddPlayer(t, world, "player-one", Position{}, 4)
 		player := world.players["player-one"]

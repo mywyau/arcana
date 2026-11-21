@@ -197,7 +197,7 @@ func _refresh_result() -> void:
 func _selection_is_valid() -> bool:
 	if _selection.size() < 2 or _selection.size() > 3 or _selection.count("vial_of_water") != 1:
 		return false
-	return _selection.has("sunleaf") or _selection.has("moonleaf")
+	return _selection.has("dawnpetal") or _selection.has("nightbloom")
 
 
 func _maximum_brews() -> int:

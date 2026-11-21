@@ -146,33 +146,33 @@ const (
 type WeaponID string
 
 const (
-	WeaponSword            WeaponID = "sword"
+	WeaponSword            WeaponID = "iron_sword"
 	WeaponBronzeSword      WeaponID = "bronze_sword"
 	WeaponMithrilSword     WeaponID = "mithril_sword"
 	WeaponUnarmed          WeaponID = "unarmed"
 	WeaponSteelSword       WeaponID = "steel_sword"
 	WeaponAdamantiteSword  WeaponID = "adamantite_sword"
-	WeaponBronzeDagger     WeaponID = "dagger" // Stable ID for existing characters.
+	WeaponBronzeDagger     WeaponID = "bronze_dagger"
 	WeaponDagger                    = WeaponBronzeDagger
 	WeaponIronDagger       WeaponID = "iron_dagger"
 	WeaponSteelDagger      WeaponID = "steel_dagger"
 	WeaponMithrilDagger    WeaponID = "mithril_dagger"
 	WeaponAdamantiteDagger WeaponID = "adamantite_dagger"
-	WeaponBow              WeaponID = "bow"
+	WeaponBow              WeaponID = "shortbow"
 	WeaponOakShortbow      WeaponID = "oak_shortbow"
 	WeaponWillowShortbow   WeaponID = "willow_shortbow"
 	WeaponMapleShortbow    WeaponID = "maple_shortbow"
 	WeaponYewShortbow      WeaponID = "yew_shortbow"
 	WeaponMace             WeaponID = "mace"
 	WeaponBattleAxe        WeaponID = "battle_axe"
-	WeaponWand             WeaponID = "wand"
+	WeaponWand             WeaponID = "apprentice_wand"
 	WeaponMoonspunWand     WeaponID = "moonspun_wand"
-	WeaponStaff            WeaponID = "staff"
+	WeaponStaff            WeaponID = "mages_staff"
 	WeaponEnchantedStaff   WeaponID = "enchanted_staff"
 	WeaponStardewStaff     WeaponID = "stardew_staff"
 	WeaponSpear            WeaponID = "spear"
 	WeaponHalberd          WeaponID = "halberd"
-	WeaponCrossbow         WeaponID = "crossbow"
+	WeaponCrossbow         WeaponID = "one_handed_crossbow"
 )
 
 type CombatStyleID string

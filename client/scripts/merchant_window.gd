@@ -4,7 +4,7 @@ extends Window
 signal buy_requested(item_id: String, instance_id: String, quantity: int)
 signal value_inspected(item_id: String, unit_price: int, stock_quantity: int)
 
-const EMPTY_ICON: Texture2D = preload("res://assets/icons/items/empty_slot.svg")
+const EMPTY_ICON: Texture2D = preload("res://assets/icons/equipment/slots/empty_slot.png")
 const BUY_ONE := 0
 const BUY_X := 1
 const BUY_ALL := 2

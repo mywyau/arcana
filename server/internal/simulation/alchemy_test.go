@@ -32,13 +32,13 @@ func TestAlchemyAutoConsumesOnlyTheSelectedStack(t *testing.T) {
 		t.Fatal("auto cast fired early")
 	}
 	w.Step(actionPulseInterval)
-	if p.inventory.quantity(ItemCoins) != 3 || p.alchemy.remaining != 19 {
+	if p.inventory.quantity(ItemCoins) != 3 || p.alchemy.remaining != 19 || p.alchemyConversions != 1 {
 		t.Fatal("first cast must convert exactly one")
 	}
 	w.Step(100 * actionPulseInterval)
 	first, _ := p.inventory.itemAtSlot(0)
 	clicked, _ := p.inventory.itemAtSlot(2)
-	if first.Quantity != 50 || clicked.Quantity != 15 || p.inventory.quantity(ItemCoins) != 60 || p.runePouch.quantity(ItemFocusRune) != 10 || p.alchemy.remaining != 0 {
+	if p.alchemyConversions != 20 || first.Quantity != 50 || clicked.Quantity != 15 || p.inventory.quantity(ItemCoins) != 60 || p.runePouch.quantity(ItemFocusRune) != 10 || p.alchemy.remaining != 0 {
 		t.Fatalf("unexpected final state: %+v, runes %v", p.inventory, p.runePouch)
 	}
 }
@@ -100,7 +100,7 @@ func TestAlchemyRechecksTargetAndRunePayment(t *testing.T) {
 			}
 			runes := p.runePouch.quantity(ItemFocusRune)
 			w.Step(6 * actionPulseInterval)
-			if p.alchemy.remaining != 0 || p.inventory.quantity(ItemBronzeBolt) != 4 || p.inventory.quantity(ItemCoins) != 0 || p.runePouch.quantity(ItemFocusRune) != runes {
+			if p.alchemyConversions != 0 || p.alchemy.remaining != 0 || p.inventory.quantity(ItemBronzeBolt) != 4 || p.inventory.quantity(ItemCoins) != 0 || p.runePouch.quantity(ItemFocusRune) != runes {
 				t.Fatal("interrupted cast consumed an item or rune")
 			}
 		})

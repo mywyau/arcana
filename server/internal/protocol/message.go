@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	CurrentVersion            = 15
+	CurrentVersion            = 16
 	MessageAuthenticate       = "authenticate"
 	MessageRegisterAccount    = "register_account"
 	MessageLogoutAccount      = "logout_account"
@@ -419,6 +419,8 @@ type PlayerSnapshot struct {
 	LastRuneSequence             uint64                   `json:"last_rune_sequence,omitempty"`
 	LastBankSequence             uint64                   `json:"last_bank_sequence,omitempty"`
 	LastMerchantSequence         uint64                   `json:"last_merchant_sequence,omitempty"`
+	LastPickupCompletedSequence  uint64                   `json:"last_pickup_completed_sequence,omitempty"`
+	AlchemyConversions           uint64                   `json:"alchemy_conversions,omitempty"`
 	LastPickupSequence           uint64                   `json:"last_pickup_sequence,omitempty"`
 	LastDropSequence             uint64                   `json:"last_drop_sequence,omitempty"`
 	LastInventoryMoveSequence    uint64                   `json:"last_inventory_move_sequence,omitempty"`

@@ -555,6 +555,10 @@ func (w *World) resolveGatheringActions() {
 			}
 		}
 		if w.combat.pulse < player.nextGatherPulse {
+			if spot.Station == craftingStationFishing && player.gatheringResult == "approaching" {
+				player.gatheringResult = spot.ActiveResult
+				player.gatheringRevision++
+			}
 			continue
 		}
 		switch spot.ActionKind {

@@ -11,8 +11,8 @@ const INVENTORY_SLOT_SCRIPT: Script = preload("res://scripts/inventory_slot.gd")
 const ALCHEMY_WINDOW := preload("res://scripts/ui/alchemy_window.gd")
 const DEATH_PROTECTION_WINDOW_SCRIPT: Script = preload("res://scripts/death_protection_window.gd")
 const SPELL_SLOT_SCRIPT: Script = preload("res://scripts/spell_slot.gd")
-const CLOSE_WINDOW_ICON: Texture2D = preload("res://assets/icons/navigation/close_window.svg")
-const DEATH_PROTECTION_ICON: Texture2D = preload("res://assets/icons/prayers/02_protection.png")
+const CLOSE_WINDOW_ICON: Texture2D = preload("res://assets/icons/navigation/close_window.png")
+const DEATH_PROTECTION_ICON: Texture2D = preload("res://assets/icons/prayers/protection.png")
 const RAY_LENGTH: float = 1000.0
 const GROUND_COLLISION_MASK: int = 1
 const UPPER_COLLISION_MASK: int = 2
@@ -169,7 +169,7 @@ const COMBAT_STYLES: Dictionary = {
 		{"id": "heavy_crush", "name": "Heavy Punch", "training": "Strength"},
 		{"id": "defensive", "name": "Defensive", "training": "Defence"},
 	],
-	"sword": [
+	"iron_sword": [
 		{"id": "stab", "name": "Stab", "training": "Attack"},
 		{"id": "slash", "name": "Slash", "training": "Strength"},
 		{"id": "defensive", "name": "Defensive", "training": "Defence"},
@@ -194,7 +194,7 @@ const COMBAT_STYLES: Dictionary = {
 		{"id": "slash", "name": "Slash", "training": "Strength"},
 		{"id": "defensive", "name": "Defensive", "training": "Defence"},
 	],
-	"dagger": [
+	"bronze_dagger": [
 		{"id": "stab", "name": "Quick Stab", "training": "Attack"},
 		{"id": "heavy_stab", "name": "Forceful Stab", "training": "Strength"},
 		{"id": "defensive", "name": "Defensive Stab", "training": "Defence"},
@@ -219,22 +219,22 @@ const COMBAT_STYLES: Dictionary = {
 		{"id": "stab", "name": "Thrust", "training": "Attack"},
 		{"id": "defensive", "name": "Defensive Cleave", "training": "Defence"},
 	],
-	"bow": [
+	"shortbow": [
 		{"id": "rapid", "name": "Rapid", "training": "Range"},
 		{"id": "accurate", "name": "Accurate", "training": "Range"},
 		{"id": "long_range", "name": "Long Range", "training": "Range"},
 	],
-	"crossbow": [
+	"one_handed_crossbow": [
 		{"id": "rapid", "name": "Rapid", "training": "Range"},
 		{"id": "accurate", "name": "Accurate", "training": "Range"},
 		{"id": "long_range", "name": "Long Range", "training": "Range"},
 	],
-	"staff": [
+	"mages_staff": [
 		{"id": "rapid", "name": "Rapid", "training": "Magic"},
 		{"id": "accurate", "name": "Accurate", "training": "Magic"},
 		{"id": "long_range", "name": "Long Range", "training": "Magic"},
 	],
-	"wand": [
+	"apprentice_wand": [
 		{"id": "rapid", "name": "Rapid", "training": "Magic"},
 		{"id": "accurate", "name": "Accurate", "training": "Magic"},
 		{"id": "long_range", "name": "Long Range", "training": "Magic"},
@@ -278,8 +278,8 @@ const ARMOUR_SLOTS: Dictionary = {
 	"swift_helm": "head",
 	"swift_body": "body",
 	"swift_boots": "feet",
-	"novice_robe_hood": "head", "novice_robe_top": "body", "novice_robe_gloves": "hands", "novice_robe_bottoms": "legs", "novice_robe_boots": "feet",
-	"mage_robe_hood": "head", "mage_robe_top": "body", "mage_robe_gloves": "hands", "mage_robe_bottoms": "legs", "mage_robe_boots": "feet",
+	"apprentice_hood": "head", "apprentice_robe_top": "body", "apprentice_gloves": "hands", "apprentice_bottoms": "legs", "apprentice_boots": "feet",
+	"mages_hood": "head", "mages_robe_top": "body", "mages_gloves": "hands", "mages_bottoms": "legs", "mages_boots": "feet",
 	"moonspun_hood": "head", "moonspun_robe_top": "body", "moonspun_gloves": "hands", "moonspun_bottoms": "legs", "moonspun_boots": "feet",
 	"enchanted_hood": "head", "enchanted_robe_top": "body", "enchanted_gloves": "hands", "enchanted_bottoms": "legs", "enchanted_boots": "feet",
 	"stardew_hood": "head", "stardew_robe_top": "body", "stardew_gloves": "hands", "stardew_bottoms": "legs", "stardew_boots": "feet",
@@ -289,10 +289,10 @@ const ARMOUR_SLOTS: Dictionary = {
 	"hunter_hood": "head", "hunter_body": "body", "hunter_gloves": "hands", "hunter_legs": "legs", "hunter_boots": "feet",
 	"marksman_hood": "head", "marksman_body": "body", "marksman_gloves": "hands", "marksman_legs": "legs", "marksman_boots": "feet",
 	"vanguard_cape": "cape", "wayfarer_cape": "cape", "arcanist_cape": "cape",
-	"amulet_ferocity": "neck",
-	"amulet_hawk": "neck",
-	"amulet_embers": "neck",
-	"amulet_fury": "neck",
+	"ruby_amulet": "neck",
+	"emerald_amulet": "neck",
+	"sapphire_amulet": "neck",
+	"amulet_of_fury": "neck",
 	"diamond_amulet": "neck",
 	"ruby_ring": "ring", "emerald_ring": "ring",
 	"sapphire_ring": "ring", "diamond_ring": "ring",
@@ -301,8 +301,8 @@ const ARMOUR_SLOTS: Dictionary = {
 	"ranged_tyrants_ring": "ring", "mage_tyrants_ring": "ring",
 }
 const REINFORCEMENT_TIERS: Dictionary = {
-	"bronze": {"bar": "bronze_bar", "bar_name": "Bronze Bars", "level": 2, "items": ["dagger", "bronze_sword", "bronze_helm", "bronze_platebody", "bronze_shield", "bronze_legs", "bronze_gloves", "bronze_boots"]},
-	"iron": {"bar": "iron_bar", "bar_name": "Iron Bars", "level": 5, "items": ["iron_dagger", "sword", "iron_helm", "iron_platebody", "iron_shield", "iron_legs", "iron_gloves", "iron_boots"]},
+	"bronze": {"bar": "bronze_bar", "bar_name": "Bronze Bars", "level": 2, "items": ["bronze_dagger", "bronze_sword", "bronze_helm", "bronze_platebody", "bronze_shield", "bronze_legs", "bronze_gloves", "bronze_boots"]},
+	"iron": {"bar": "iron_bar", "bar_name": "Iron Bars", "level": 5, "items": ["iron_dagger", "iron_sword", "iron_helm", "iron_platebody", "iron_shield", "iron_legs", "iron_gloves", "iron_boots"]},
 	"steel": {"bar": "steel_bar", "bar_name": "Steel Bars", "level": 7, "items": ["steel_dagger", "steel_helm", "steel_platebody", "steel_shield", "steel_legs", "steel_gloves", "steel_boots"]},
 	"mithril": {"bar": "mithril_bar", "bar_name": "Mithril Bars", "level": 8, "items": ["mithril_dagger", "mithril_sword", "mithril_helm", "mithril_platebody", "mithril_shield", "mithril_legs", "mithril_gloves", "mithril_boots"]},
 	"adamantite": {"bar": "adamantite_bar", "bar_name": "Adamantite Bars", "level": 11, "items": ["adamantite_dagger", "adamantite_helm", "adamantite_platebody", "adamantite_shield", "adamantite_legs", "adamantite_gloves", "adamantite_boots"]},
@@ -316,23 +316,23 @@ const AMMUNITION_ITEMS: Dictionary = {
 }
 const RUNE_ITEMS: Dictionary = {
 	"air_rune": true, "water_rune": true, "earth_rune": true,
-	"fire_rune": true, "holy_rune": true, "dark_rune": true,
+	"fire_rune": true, "holy_rune": true, "shadow_rune": true,
 	"focus_rune": true, "wrath_rune": true, "hex_rune": true,
 	"nature_rune": true, "aether_rune": true, "spirit_rune": true,
 	"vital_rune": true,
 }
 const EQUIPMENT_REQUIREMENTS: Dictionary = {
 	"iron_dirk": "Attack level 5",
-	"dagger": "Attack level 1", "iron_dagger": "Attack level 5", "steel_dagger": "Attack level 10", "mithril_dagger": "Attack level 15", "adamantite_dagger": "Attack level 20",
-	"bronze_sword": "Attack level 1", "sword": "Attack level 5",
+	"bronze_dagger": "Attack level 1", "iron_dagger": "Attack level 5", "steel_dagger": "Attack level 10", "mithril_dagger": "Attack level 15", "adamantite_dagger": "Attack level 20",
+	"bronze_sword": "Attack level 1", "iron_sword": "Attack level 5",
 	"steel_sword": "Attack level 10",
 	"mithril_sword": "Attack level 15",
 	"adamantite_sword": "Attack level 20",
 	"mace": "Attack level 5",
 	"battle_axe": "Attack level 10",
-	"bow": "Range level 1", "oak_shortbow": "Range level 5", "willow_shortbow": "Range level 10",
+	"shortbow": "Range level 1", "oak_shortbow": "Range level 5", "willow_shortbow": "Range level 10",
 	"maple_shortbow": "Range level 15", "yew_shortbow": "Range level 20",
-	"wand": "Magic level 1", "staff": "Magic level 5", "moonspun_wand": "Magic level 10",
+	"apprentice_wand": "Magic level 1", "mages_staff": "Magic level 5", "moonspun_wand": "Magic level 10",
 	"enchanted_staff": "Magic level 15", "stardew_staff": "Magic level 20",
 	"bronze_helm": "Defence level 1", "bronze_platebody": "Defence level 1",
 	"bronze_shield": "Defence level 1", "bronze_legs": "Defence level 1", "bronze_gloves": "Defence level 1", "bronze_boots": "Defence level 1",
@@ -356,7 +356,7 @@ const EQUIPMENT_REQUIREMENTS: Dictionary = {
 	"swift_helm": "Defence level 5",
 	"swift_body": "Defence level 5",
 	"swift_boots": "Defence level 5",
-	"mage_robe_hood": "Magic level 5", "mage_robe_top": "Magic level 5", "mage_robe_gloves": "Magic level 5", "mage_robe_bottoms": "Magic level 5", "mage_robe_boots": "Magic level 5",
+	"mages_hood": "Magic level 5", "mages_robe_top": "Magic level 5", "mages_gloves": "Magic level 5", "mages_bottoms": "Magic level 5", "mages_boots": "Magic level 5",
 	"moonspun_hood": "Magic level 10", "moonspun_robe_top": "Magic level 10", "moonspun_gloves": "Magic level 10", "moonspun_bottoms": "Magic level 10", "moonspun_boots": "Magic level 10",
 	"enchanted_hood": "Magic level 15", "enchanted_robe_top": "Magic level 15", "enchanted_gloves": "Magic level 15", "enchanted_bottoms": "Magic level 15", "enchanted_boots": "Magic level 15",
 	"stardew_hood": "Magic level 20", "stardew_robe_top": "Magic level 20", "stardew_gloves": "Magic level 20", "stardew_bottoms": "Magic level 20", "stardew_boots": "Magic level 20",
@@ -385,8 +385,8 @@ const BREWING_INGREDIENTS: Dictionary = {
 	"swiftleaf": {"name": "Swiftleaf", "role": "Herb"},
 	"stormsage": {"name": "Stormsage", "role": "Herb"},
 	"vial_of_water": {"name": "Vial of Water", "role": "Base"},
-	"sunleaf": {"name": "Dawnpetal", "role": "Herb"},
-	"moonleaf": {"name": "Nightbloom", "role": "Herb"},
+	"dawnpetal": {"name": "Dawnpetal", "role": "Herb"},
+	"nightbloom": {"name": "Nightbloom", "role": "Herb"},
 	"sacred_dust": {"name": "Sacred Dust", "role": "Secondary"},
 	"fish_oil": {"name": "Fish Oil", "role": "Secondary"},
 }
@@ -394,11 +394,11 @@ const KNOWN_BREWS: Dictionary = {
 	"bloodfern+sacred_dust+vial_of_water": "Greater Melee Potion",
 	"fish_oil+swiftleaf+vial_of_water": "Greater Ranging Potion",
 	"sacred_dust+stormsage+vial_of_water": "Greater Magic Potion",
-	"sunleaf+vial_of_water": "Minor Healing Potion",
-	"sacred_dust+sunleaf+vial_of_water": "Prayer Potion",
-	"moonleaf+sacred_dust+vial_of_water": "Melee Potion",
-	"fish_oil+sunleaf+vial_of_water": "Ranging Potion",
-	"moonleaf+vial_of_water": "Magic Potion",
+	"dawnpetal+vial_of_water": "Minor Healing Potion",
+	"dawnpetal+sacred_dust+vial_of_water": "Prayer Potion",
+	"nightbloom+sacred_dust+vial_of_water": "Melee Potion",
+	"dawnpetal+fish_oil+vial_of_water": "Ranging Potion",
+	"nightbloom+vial_of_water": "Magic Potion",
 }
 const ITEM_ICONS: Dictionary = IconCatalog.ITEMS
 const EQUIPMENT_SLOT_ICONS: Dictionary = IconCatalog.EQUIPMENT_SLOTS
@@ -610,6 +610,7 @@ var _last_gather_sequence: int = 0
 var _gathering_spot: String = ""
 var _gathering_result: String = ""
 var _next_gather_pulse: int = 0
+var _audio_initialized: bool = false
 var _gathering_revision: int = -1
 var _gathering_views: Dictionary = {}
 var _gathering_states: Dictionary = {}
@@ -910,7 +911,7 @@ func _ready() -> void:
 	add_child(_bank_window)
 	_bank_window.configure(
 		bank_hud, bank_title, bank_hint, bank_summary, bank_expand_button, bank_grid,
-		ITEM_ICONS, EMPTY_SLOT_ICON,
+		ITEM_ICONS, EMPTY_SLOT_ICON, ARMOUR_SLOTS,
 	)
 	_bank_window.withdrawal_requested.connect(_request_bank_withdraw)
 	_bank_window.item_context_requested.connect(_bank_withdraw_controls.open_context_menu)
@@ -982,15 +983,15 @@ func _ready() -> void:
 	chat_send_button.pressed.connect(_on_chat_send_pressed)
 	chat_input.text_submitted.connect(_submit_local_chat)
 	chat_input.focus_mode = Control.FOCUS_NONE
-	sword_button.pressed.connect(_request_equip.bind("sword"))
-	dagger_button.pressed.connect(_request_equip.bind("dagger"))
-	bow_button.pressed.connect(_request_equip.bind("bow"))
+	sword_button.pressed.connect(_request_equip.bind("iron_sword"))
+	dagger_button.pressed.connect(_request_equip.bind("bronze_dagger"))
+	bow_button.pressed.connect(_request_equip.bind("shortbow"))
 	disengage_button.pressed.connect(_request_disengage)
 	player_details_button.toggled.connect(_on_player_details_toggled)
 	target_details_button.toggled.connect(_on_target_details_toggled)
 	_target_health_fill_style = target_health_bar.get_theme_stylebox("fill").duplicate() as StyleBoxFlat
 	target_health_bar.add_theme_stylebox_override("fill", _target_health_fill_style)
-	aggro_icon.texture = IconCatalog.centered_icon(EQUIPMENT_ICONS.get("sword") as Texture2D)
+	aggro_icon.texture = IconCatalog.centered_icon(EQUIPMENT_ICONS.get("iron_sword") as Texture2D)
 	menu_styles_tab.pressed.connect(_show_styles_tab)
 	menu_skills_tab.pressed.connect(_show_skills_tab)
 	menu_inventory_tab.pressed.connect(_show_inventory_tab)
@@ -1574,6 +1575,8 @@ func _request_merchant_purchase(item_id: String, instance_id: String, quantity: 
 
 
 func _open_bank(chest_id: String) -> void:
+	if chest_id != _active_bank_chest_id:
+		sound_effects.play_cue(&"chest_open")
 	_clear_item_use()
 	_active_bank_chest_id = chest_id
 	_pending_bank_chest_id = ""
@@ -1737,7 +1740,7 @@ func _update_test_supply_hud(force: bool = false) -> void:
 	var chest: Dictionary = _bank_chest_states.get(_active_bank_chest_id, {}) as Dictionary
 	var supplies := _test_supply_items()
 	_bank_window.show_test_supply(
-		str(chest.get("name", "Test Supply Chest")), supplies, force,
+		_active_bank_chest_id, str(chest.get("name", "Test Supply Chest")), supplies, force,
 	)
 
 
@@ -1968,7 +1971,12 @@ func _play_fletching_completion_feedback(item_id: String) -> String:
 		return ""
 	var quantity: int = int(recipe.get("reward_quantity", 1))
 	var item_name: String = str(ITEM_DISPLAY_NAMES.get(item_id, item_id.replace("_", " ").capitalize()))
-	sound_effects.play_action(&"fletching_cut" if item_id == "arrow_shafts" else &"fletching_assemble")
+	if item_id == "arrow_shafts" or item_id.begins_with("unstrung_"):
+		sound_effects.play_action(&"fletching_cut")
+	elif item_id.ends_with("shortbow"):
+		sound_effects.play_action(&"fletching_string")
+	else:
+		sound_effects.play_action(&"fletching_assemble")
 	return "Produced %d %s" % [quantity, item_name]
 
 
@@ -2908,6 +2916,8 @@ func _on_status_changed(status: String) -> void:
 				true,
 			)
 	if normalized_status.contains("disconnected") or normalized_status.contains("failed"):
+		_audio_initialized = false
+		sound_effects.reset_world_audio()
 		_alchemy_window.hide()
 		_clear_item_use()
 		_append_game_message(status, true)
@@ -3099,6 +3109,8 @@ func _on_skill_guide_received(entries: Array) -> void:
 
 
 func _on_welcome_received(player_id: String) -> void:
+	_audio_initialized = false
+	sound_effects.reset_world_audio()
 	_death_protection_window.set_pending(false)
 	_combat_supply_warning = ""
 	_alchemy_window.hide()
@@ -3158,7 +3170,7 @@ func _on_snapshot_received(snapshot: Dictionary) -> void:
 			_next_sequence - 1,
 			server_driven_path,
 		)
-		view.set_weapon(str(player_data.get("equipped_weapon", "sword")))
+		view.set_weapon(str(player_data.get("equipped_weapon", "iron_sword")))
 		var world_armour_data: Variant = player_data.get("equipped_armour", {})
 		if typeof(world_armour_data) == TYPE_DICTIONARY:
 			view.set_armour(world_armour_data as Dictionary)
@@ -3222,7 +3234,7 @@ func _on_snapshot_received(snapshot: Dictionary) -> void:
 				for prayer_id_data: Variant in active_prayers_data as Array:
 					active_prayers.append(str(prayer_id_data))
 				if active_prayers != _active_prayers:
-					if _prayer_feedback_initialized:
+					if _audio_initialized and _prayer_feedback_initialized:
 						if active_prayers.size() > _active_prayers.size():
 							view.play_status_feedback("PRAYER ON", Color(1.0, 0.82, 0.22))
 							sound_effects.play_feedback(&"prayer_on")
@@ -3235,7 +3247,7 @@ func _on_snapshot_received(snapshot: Dictionary) -> void:
 			if player_data.has("active_combat_boosts") and typeof(combat_boosts_data) == TYPE_ARRAY:
 				var combat_boosts: Array = (combat_boosts_data as Array).duplicate(true)
 				if combat_boosts != _active_combat_boosts:
-					if _combat_boost_feedback_initialized:
+					if _audio_initialized and _combat_boost_feedback_initialized:
 						if combat_boosts.size() > _active_combat_boosts.size():
 							sound_effects.play_feedback(&"boost")
 						elif combat_boosts.size() == _active_combat_boosts.size() and not combat_boosts.is_empty():
@@ -3261,6 +3273,8 @@ func _on_snapshot_received(snapshot: Dictionary) -> void:
 				_update_magic_hud()
 			var player_defeated: bool = bool(player_data.get("defeated", false))
 			if player_defeated != _player_defeated:
+				if _audio_initialized:
+					sound_effects.play_cue(&"player_defeat" if player_defeated else &"player_respawn")
 				_player_defeated = player_defeated
 				prayer_changed = true
 				_update_magic_hud()
@@ -3311,11 +3325,12 @@ func _on_snapshot_received(snapshot: Dictionary) -> void:
 			var gathering_result_text: String = str(player_data.get(
 				"gathering_result", "" if gathering_changed else _gathering_result,
 			))
+			if _audio_initialized and gathering_revision != _gathering_revision:
+				_play_gathering_sound(gathering_result_text)
 			_gathering_revision = gathering_revision
 			if gathering_result_text != _gathering_result:
 				var previous_gathering_result: String = _gathering_result
 				_gathering_result = gathering_result_text
-				_play_gathering_sound(_gathering_result)
 				match _gathering_result:
 					"":
 						if not previous_gathering_result.is_empty():
@@ -3553,6 +3568,8 @@ func _on_snapshot_received(snapshot: Dictionary) -> void:
 					_update_equipment_hud()
 					_update_magic_hud()
 					inventory_selection_changed = true
+			if _audio_initialized and equipment_revision != _equipment_revision and int(player_data.get("last_equipment_sequence", 0)) > _last_equipment_sequence:
+				sound_effects.play_cue(&"equip_item")
 			_equipment_revision = equipment_revision
 			_last_equipment_sequence = int(player_data.get("last_equipment_sequence", 0))
 			_next_equipment_sequence = maxi(
@@ -3599,6 +3616,9 @@ func _on_snapshot_received(snapshot: Dictionary) -> void:
 				_alchemy_window.hide()
 			elif _alchemy_window.visible:
 				_refresh_alchemy()
+			sound_effects.observe_confirmations(player_data)
+			sound_effects.update_ambience(position, _gathering_states, _gathering_views, _fire_views)
+			_audio_initialized = true
 			_apply_local_navigation_snapshot(
 				player_data, snapshot_tick, acknowledged_sequence, correction,
 			)
@@ -3751,8 +3771,9 @@ func _sync_snapshot_world(snapshot: Dictionary) -> void:
 
 
 func _materialize_target_payloads(snapshot: Dictionary, full_reconciliation: bool) -> Array:
+	var previous_states := _target_states
 	if full_reconciliation:
-		_target_states.clear()
+		_target_states = {}
 	var payloads: Array = []
 	var updates: Variant = snapshot.get("target_updates", [])
 	if typeof(updates) != TYPE_ARRAY:
@@ -3768,6 +3789,12 @@ func _materialize_target_payloads(snapshot: Dictionary, full_reconciliation: boo
 		for key: Variant in update.keys():
 			state[key] = update[key]
 		state["id"] = target_id
+		var previous := previous_states.get(target_id, {}) as Dictionary
+		var listener := _player_views.get(_local_player_id) as PlayerView
+		if _audio_initialized and listener != null and not previous.is_empty() and update.has("telegraph_impact_pulse"):
+			var boss_position := _snapshot_vector(state.get("position", {}))
+			if listener.global_position.distance_to(boss_position) <= 40.0:
+				sound_effects.play_boss_transition(previous, state, _action_pulse)
 		_target_states[target_id] = state
 		payloads.append(state)
 	return payloads
@@ -3836,6 +3863,8 @@ func _apply_local_production_progress_snapshot(player_data: Dictionary) -> bool:
 		_queued_consume_slot = -1
 		inventory_selection_changed = true
 		var consumed_definition: Dictionary = CONSUMABLE_ITEMS.get(consumed_item_id, {}) as Dictionary
+		if _audio_initialized:
+			sound_effects.play_cue(&"potion_drink" if consumed_definition.get("cooldown_group") == "potion" else &"food_eat")
 		var boost_description: String = str(consumed_definition.get("boost", ""))
 		if consumed_definition.has("effect"):
 			_append_game_message("%s • %s" % [IconCatalog.item_display_name(consumed_item_id), consumed_definition["effect"]])
@@ -3862,6 +3891,8 @@ func _apply_local_production_progress_snapshot(player_data: Dictionary) -> bool:
 	var brewing_result_text: String = str(player_data.get(
 		"brewing_result", "" if brewing_changed else _brewing_result_text,
 	))
+	if _audio_initialized and brewing_changed and previous_brew_remaining > _brew_remaining and CONSUMABLE_ITEMS.has(brewing_result_text):
+		sound_effects.play_cue(&"brewing_murky" if brewing_result_text == "murky_brew" else &"brewing_mix")
 	_brewing_revision = brewing_revision
 	if _brew_pending and _brew_remaining <= 0 and _last_brew_sequence >= _next_brew_sequence - 1:
 		_brew_pending = false
@@ -3897,7 +3928,7 @@ func _apply_local_production_progress_snapshot(player_data: Dictionary) -> bool:
 	))
 	_fletching_revision = fletching_revision
 	var fletching_batch_message := ""
-	if previous_fletch_remaining > _fletch_remaining and fletching_result_text not in ["", "fletching", "fletching_stopped"]:
+	if _audio_initialized and fletching_changed and previous_fletch_remaining > _fletch_remaining and fletching_result_text not in ["", "fletching", "fletching_stopped"]:
 		fletching_batch_message = _play_fletching_completion_feedback(fletching_result_text)
 	if _fletch_pending and _fletch_remaining <= 0 and _last_fletch_sequence >= _next_fletch_sequence - 1:
 		_fletch_pending = false
@@ -4341,11 +4372,39 @@ func _sync_merchant_stocks(payloads: Variant) -> void:
 func _play_gathering_sound(result: String) -> void:
 	if _gathering_result_is_rejection(result):
 		sound_effects.play_feedback(&"action_rejected")
+	elif result == "fishing":
+		var spot := _gathering_states.get(_gathering_spot, {}) as Dictionary
+		sound_effects.play_cue(&"fishing_cage_set" if spot.get("recipe_id") == "raw_lobster" else &"fishing_cast")
+	elif result.begins_with("caught_raw_"):
+		sound_effects.play_cue(&"fishing_catch")
+	elif result.begins_with("smelted_"):
+		sound_effects.play_cue(&"smelting_bar")
+	elif result.begins_with("crafted_") and result.ends_with("_runes"):
+		sound_effects.play_cue(&"rune_craft")
+	elif result.begins_with("forged_"):
+		var reward := result.trim_prefix("forged_")
+		for recipe: Dictionary in _recipes_for_station("smelting"):
+			if recipe.get("group") == "jewellery" and recipe.get("reward_item") == reward:
+				sound_effects.play_cue(&"jewellery_cast")
+				return
+		sound_effects.play_cue(&"smithing_forge")
+	elif result.begins_with("reinforced_"):
+		sound_effects.play_cue(&"smithing_upgrade")
+	elif result == "completed_agility_obstacle":
+		sound_effects.play_cue(&"agility_land")
+	elif result == "prayer_restored":
+		sound_effects.play_cue(&"altar_restore")
+	elif result in ["sacrificed_bone", "sacrificed_all_bones"]:
+		sound_effects.play_cue(&"altar_offering")
 	elif result.begins_with("mined_") or result.begins_with("found_uncut_"):
+		if result.begins_with("found_uncut_"):
+			sound_effects.play_cue(&"mining_gem_find")
 		sound_effects.play_action(&"mining")
 	elif result.begins_with("chopped_"):
 		sound_effects.play_action(&"woodcutting")
-	elif result.begins_with("cooked_") or result == "burnt_fish":
+	elif result == "burnt_fish":
+		sound_effects.play_action(&"cooking_burn")
+	elif result.begins_with("cooked_"):
 		sound_effects.play_action(&"cooking")
 
 
@@ -4456,11 +4515,11 @@ func _process_combat_events(snapshot: Dictionary) -> void:
 
 
 func _is_shortbow_weapon(weapon_id: String) -> bool:
-	return weapon_id == "bow" or weapon_id.ends_with("_shortbow")
+	return weapon_id == "shortbow" or weapon_id.ends_with("_shortbow")
 
 
 func _is_magic_focus_weapon(weapon_id: String) -> bool:
-	return weapon_id == "wand" or weapon_id == "staff" or weapon_id.ends_with("_wand") or weapon_id.ends_with("_staff")
+	return weapon_id.ends_with("_wand") or weapon_id.ends_with("_staff")
 
 
 func _combat_damage_color(source_id: String, weapon_id: String, spell_id: String) -> Color:
@@ -4472,7 +4531,7 @@ func _combat_damage_color(source_id: String, weapon_id: String, spell_id: String
 			"holy_bolt": return Color(1.0, 0.82, 0.15)
 			"dark_bolt": return Color(0.68, 0.3, 0.92)
 			_: return Color(0.86, 0.9, 1.0)
-	if _is_shortbow_weapon(weapon_id) or weapon_id == "crossbow":
+	if _is_shortbow_weapon(weapon_id) or weapon_id == "one_handed_crossbow":
 		return Color(1.0, 0.72, 0.18)
 	var source_state: Dictionary = _target_states.get(source_id, {}) as Dictionary
 	match str(source_state.get("attack_type", "")):
@@ -5863,6 +5922,7 @@ func _on_skill_details_window_input(event: InputEvent) -> void:
 
 func _apply_skills_snapshot(skills: Array) -> void:
 	var changed: bool = false
+	var gained_level := false
 	var latest_gain: int = 0
 	var latest_gain_skill: String = ""
 	var latest_skill_total: int = 0
@@ -5891,6 +5951,7 @@ func _apply_skills_snapshot(skills: Array) -> void:
 			next_level_experience == int(current_progress.get("next", 100)):
 			continue
 		if _xp_tracker_initialized and experience > previous_experience:
+			gained_level = gained_level or level > int(current_progress.get("level", 1))
 			var gain: int = experience - previous_experience
 			if gain > latest_gain:
 				latest_gain = gain
@@ -5904,6 +5965,8 @@ func _apply_skills_snapshot(skills: Array) -> void:
 		}
 		changed = true
 	_xp_tracker_initialized = true
+	if _audio_initialized and gained_level:
+		sound_effects.play_cue(&"level_up", -3.0)
 	if latest_gain > 0:
 		_show_xp_gain(latest_gain_skill, latest_gain, latest_skill_total)
 	if changed:
@@ -6176,9 +6239,9 @@ func _update_combat_styles_hud() -> void:
 		styles_grid.remove_child(child)
 		child.queue_free()
 
-	var style_weapon: String = "bow" if _is_shortbow_weapon(_equipped_weapon) else _equipped_weapon
+	var style_weapon: String = "shortbow" if _is_shortbow_weapon(_equipped_weapon) else _equipped_weapon
 	if _equipped_weapon.ends_with("_dagger"):
-		style_weapon = "dagger"
+		style_weapon = "bronze_dagger"
 	var style_options: Array = COMBAT_STYLES.get(style_weapon, []) as Array
 	var selected_style: String = _queued_combat_style if not _queued_combat_style.is_empty() else _combat_style
 	for style_data: Variant in style_options:
@@ -6276,7 +6339,7 @@ func _update_equipment_hud() -> void:
 		)
 		slot_panel.tooltip_text = "%s: %s%s" % [
 			slot.get("name", "Equipment"),
-			item_id.capitalize() if not item_id.is_empty() else "No item equipped",
+			IconCatalog.item_display_name(item_id) if not item_id.is_empty() else "No item equipped",
 			" +%d" % reinforcement if reinforcement > 0 else "",
 		]
 		if slot_id == "ammunition":
@@ -6436,7 +6499,8 @@ func _detailed_defence_text() -> String:
 	])
 	var elements := PackedStringArray()
 	for element: String in ["air", "water", "earth", "fire", "holy", "dark"]:
-		elements.append("[cell]%s%s  %d%%[/cell]" % [_stat_icon(ITEM_ICONS[element + "_rune"]), element.capitalize(), int(resistances.get(element, 0))])
+		var rune_id := "shadow_rune" if element == "dark" else element + "_rune"
+		elements.append("[cell]%s%s  %d%%[/cell]" % [_stat_icon(ITEM_ICONS[rune_id]), element.capitalize(), int(resistances.get(element, 0))])
 	return "[table=3][cell][b]MELEE DEFENCE[/b]\n\n%s[/cell][cell][b]OTHER DEFENCE[/b]\n\n%s[/cell][cell][b]EQUIPMENT UTILITY[/b]\n\n%s[/cell][/table]\n\n[b]ELEMENTAL RESISTANCE[/b]\n[table=3]%s[/table]" % [
 		"\n\n".join(melee), "\n\n".join(other), "\n\n".join(utility), "".join(elements),
 	]
@@ -6971,7 +7035,7 @@ func _update_combat_supply_warning() -> void:
 	if not _player_defeated and not _combat_target.is_empty():
 		match _last_action_result:
 			"missing_ammunition":
-				if _equipped_weapon == "crossbow":
+				if _equipped_weapon == "one_handed_crossbow":
 					warning = "Equip usable bolts in your ammo pouch."
 				elif _is_shortbow_weapon(_equipped_weapon):
 					warning = "Equip usable arrows in your ammo pouch."
@@ -7480,7 +7544,7 @@ func _update_combat_hud() -> void:
 	else:
 		combat_state_label.text = "Out of combat"
 	var weapon_interval: int = int(_combat_stats.get("attack_interval", 4))
-	if _equipped_weapon == "dagger" or _equipped_weapon.ends_with("_dagger"):
+	if _equipped_weapon.ends_with("_dagger"):
 		weapon_interval = int(_combat_stats.get("attack_interval", 3))
 	elif _is_shortbow_weapon(_equipped_weapon):
 		weapon_interval = int(_combat_stats.get("attack_interval", 4 if _combat_style == "rapid" else 5))
@@ -7523,11 +7587,11 @@ func _update_combat_hud() -> void:
 	var equipment_pending: bool = _last_equipment_sequence < _next_equipment_sequence - 1
 	var queued_weapon: String = _queued_item if EQUIPMENT_ICONS.has(_queued_item) else ""
 	var displayed_weapon: String = queued_weapon if equipment_pending and not queued_weapon.is_empty() else _equipped_weapon
-	sword_button.set_pressed_no_signal(displayed_weapon == "sword")
-	dagger_button.set_pressed_no_signal(displayed_weapon == "dagger")
+	sword_button.set_pressed_no_signal(displayed_weapon == "iron_sword")
+	dagger_button.set_pressed_no_signal(displayed_weapon == "bronze_dagger")
 	bow_button.set_pressed_no_signal(_is_shortbow_weapon(displayed_weapon))
-	sword_button.text = "1  Sword%s" % ("  • queued" if equipment_pending and queued_weapon == "sword" else "")
-	dagger_button.text = "2  Bronze Dagger%s" % ("  • queued" if equipment_pending and queued_weapon == "dagger" else "")
+	sword_button.text = "1  Sword%s" % ("  • queued" if equipment_pending and queued_weapon == "iron_sword" else "")
+	dagger_button.text = "2  Bronze Dagger%s" % ("  • queued" if equipment_pending and queued_weapon == "bronze_dagger" else "")
 	bow_button.text = "3  Bow%s" % ("  • queued" if equipment_pending and _is_shortbow_weapon(queued_weapon) else "")
 	sword_button.disabled = _player_defeated
 	dagger_button.disabled = _player_defeated

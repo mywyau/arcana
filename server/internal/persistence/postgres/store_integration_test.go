@@ -162,3 +162,60 @@ func TestStoreGuestAndCharacterRoundTrip(t *testing.T) {
 		t.Fatalf("resumed identity = %+v, want player ID %q", resumed, guest.PlayerID)
 	}
 }
+
+func TestItemIDMigrationPreservesStoredEquipmentAndRunes(t *testing.T) {
+	databaseURL := os.Getenv("ARCANA_TEST_DATABASE_URL")
+	if databaseURL == "" {
+		t.Skip("ARCANA_TEST_DATABASE_URL is not set")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	store, err := Open(ctx, databaseURL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	tx, err := store.database.BeginTx(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+
+	// Limit the migration to fixture tables on this connection.
+	_, err = tx.ExecContext(ctx, `
+		SET LOCAL search_path TO pg_temp;
+		CREATE TEMP TABLE characters (equipped_weapon text, equipped_weapon_instance_id text);
+		CREATE TEMP TABLE character_equipment (item_id text, instance_id text, reinforcement int);
+		CREATE TEMP TABLE character_inventory (item_id text, slot int, quantity int);
+		CREATE TEMP TABLE character_bank_items (item_id text, slot int, quantity int);
+		CREATE TEMP TABLE character_rune_pouch (item_id text UNIQUE, slot int, quantity int);
+		CREATE TEMP TABLE character_equipment_protection (equipment_key text PRIMARY KEY);
+		INSERT INTO characters VALUES ('sword', 'sword');
+		INSERT INTO character_equipment VALUES ('amulet_ferocity', 'instance1', 3);
+		INSERT INTO character_inventory VALUES ('sunleaf', 8, 12);
+		INSERT INTO character_bank_items VALUES ('dagger', 3, 1);
+		INSERT INTO character_rune_pouch VALUES ('dark_rune', 1, 80);
+		INSERT INTO character_equipment_protection VALUES ('rune:dark_rune'), ('gear:sword');
+	`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	migration, err := migrations.ReadFile("migrations/026_item_ids_match_names.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tx.ExecContext(ctx, string(migration)); err != nil {
+		t.Fatal(err)
+	}
+	var preserved bool
+	err = tx.QueryRowContext(ctx, `SELECT
+		EXISTS (SELECT FROM characters WHERE equipped_weapon = 'iron_sword' AND equipped_weapon_instance_id = 'sword') AND
+		EXISTS (SELECT FROM character_equipment WHERE item_id = 'ruby_amulet' AND instance_id = 'instance1' AND reinforcement = 3) AND
+		EXISTS (SELECT FROM character_inventory WHERE item_id = 'dawnpetal' AND slot = 8 AND quantity = 12) AND
+		EXISTS (SELECT FROM character_bank_items WHERE item_id = 'bronze_dagger' AND slot = 3 AND quantity = 1) AND
+		EXISTS (SELECT FROM character_rune_pouch WHERE item_id = 'shadow_rune' AND slot = 1 AND quantity = 80) AND
+		(SELECT count(*) FROM character_equipment_protection WHERE equipment_key IN ('rune:shadow_rune', 'gear:sword')) = 2`).Scan(&preserved)
+	if err != nil || !preserved {
+		t.Fatalf("item migration preserved fixture data = %t, err = %v", preserved, err)
+	}
+}

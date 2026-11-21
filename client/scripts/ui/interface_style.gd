@@ -1,7 +1,7 @@
 class_name InterfaceStyle
 extends RefCounted
 
-const CLOSE_WINDOW_ICON: Texture2D = preload("res://assets/icons/navigation/close_window.svg")
+const CLOSE_WINDOW_ICON: Texture2D = preload("res://assets/icons/navigation/close_window.png")
 
 const PANEL_COLOR := Color(0.78, 0.80, 0.92, 0.99)
 const SURFACE_COLOR := Color(0.86, 0.87, 0.96, 1.0)

@@ -148,6 +148,7 @@ func (w *World) advanceAlchemy() {
 			p.alchemy = alchemyBatch{}
 			continue
 		}
+		p.alchemyConversions++
 		batch.remaining--
 		batch.nextPulse = w.combat.pulse + batch.interval
 	}

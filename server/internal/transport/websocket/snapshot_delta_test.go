@@ -144,7 +144,7 @@ func TestSnapshotDeltaTrackerOmitsUnchangedPrivateContainers(t *testing.T) {
 		local.EquippedWeaponInstanceID != "" || local.EquippedArmourInstances != nil {
 		t.Fatalf("unchanged private state was sent: %#v", local)
 	}
-	if local.EquippedWeapon != "sword" || local.EquippedArmour["head"] != "iron_helm" {
+	if local.EquippedWeapon != "iron_sword" || local.EquippedArmour["head"] != "iron_helm" {
 		t.Fatalf("public equipment was stripped with private equipment: %#v", local)
 	}
 
@@ -303,7 +303,7 @@ func deltaTestSnapshot() *protocol.WorldSnapshot {
 		Players: []protocol.PlayerSnapshot{
 			{
 				ID: "local", Position: protocol.Position{X: 1},
-				EquippedWeapon: "sword", EquippedWeaponInstanceID: "sword-instance",
+				EquippedWeapon: "iron_sword", EquippedWeaponInstanceID: "sword-instance",
 				EquippedArmour:          map[string]string{"head": "iron_helm"},
 				EquippedArmourInstances: map[string]string{"head": "helm-instance"},
 				Inventory:               &protocol.InventorySnapshot{Capacity: 8},
@@ -337,7 +337,7 @@ func deltaTestSnapshot() *protocol.WorldSnapshot {
 			},
 			{
 				ID: "remote", Position: protocol.Position{X: 2}, Speed: 6, CombatTarget: "target",
-				Health: 20, MaximumHealth: 20, EquippedWeapon: "sword",
+				Health: 20, MaximumHealth: 20, EquippedWeapon: "iron_sword",
 				EquippedArmour: map[string]string{"head": "iron_helm"}, CombatLevel: 5,
 			},
 		},

@@ -9,6 +9,28 @@ signal supply_requested(drop_id: String)
 
 const INVENTORY_SLOT_SCRIPT: Script = preload("res://scripts/inventory_slot.gd")
 
+# Tabs are presentation only. Each filtered slot still requests its original server drop.
+const SUPPLY_FILTERS: Dictionary = {
+	"test_ores_chest": {"Ores": ["*_ore", "coal", "clay"], "Bars": ["*_bar"], "Gems": ["uncut_*"]},
+	"test_food_chest": {
+		"Raw Fish": ["raw_minnow", "raw_trout", "raw_salmon", "raw_tuna", "raw_lobster"],
+		"Cooked Fish": ["cooked_minnow", "cooked_trout", "cooked_salmon", "cooked_tuna", "cooked_lobster"],
+		"Other Ingredients": ["*"],
+	},
+	"test_crafting_chest": {"Jewellery": ["*_ring", "ring_of_*", "*amulet*"], "Gems": ["*"]},
+	"test_fletching_chest": {"Arrow Tips": ["*_arrow_tips"], "Components": ["*"]},
+	"test_tools_chest": {
+		"Mining": ["*_pickaxe"], "Woodcutting": ["*_axe"], "Fishing": ["fishing_rod", "lobster_cage"],
+		"Materials": ["thread", "flax", "leather"], "Tools": ["*"],
+	},
+	"test_potions_chest": {
+		"Combat": ["*melee_potion", "*ranging_potion", "*magic_potion"],
+		"Recovery": ["prayer_potion", "minor_healing_potion", "mending_draught"], "Other": ["*"],
+	},
+	"test_boss_rewards_chest": {"Tyrant Rings": ["*tyrants_ring"], "Rings": ["ring_of_*"], "Coins": ["coins"]},
+}
+const COMBAT_CHESTS := ["test_melee_chest", "test_ranged_chest", "test_magic_chest"]
+
 var _hud: PanelContainer
 var _title: Label
 var _hint: Label
@@ -18,6 +40,8 @@ var _deposit_buttons: HBoxContainer
 var _grid: GridContainer
 var _item_icons: Dictionary
 var _empty_slot_icon: Texture2D
+var _supply_tabs: TabBar
+var _armour_slots: Dictionary
 var _test_supply_signature: String = ""
 
 
@@ -30,6 +54,7 @@ func configure(
 		grid: GridContainer,
 		item_icons: Dictionary,
 		empty_slot_icon: Texture2D,
+		armour_slots: Dictionary,
 ) -> void:
 	_hud = hud
 	_title = title
@@ -39,6 +64,13 @@ func configure(
 	_grid = grid
 	_item_icons = item_icons
 	_empty_slot_icon = empty_slot_icon
+	_armour_slots = armour_slots
+	_supply_tabs = TabBar.new()
+	_supply_tabs.visible = false
+	_supply_tabs.clip_tabs = true
+	_expand_button.get_parent().add_child(_supply_tabs)
+	_expand_button.get_parent().move_child(_supply_tabs, _expand_button.get_index())
+	_supply_tabs.tab_changed.connect(_filter_supply_grid)
 	_deposit_buttons = HBoxContainer.new()
 	_expand_button.get_parent().add_child(_deposit_buttons)
 	_expand_button.get_parent().move_child(_deposit_buttons, _expand_button.get_index())
@@ -59,6 +91,7 @@ func show_personal(
 		next_expansion_cost: int,
 		inventory_coin_quantity: int,
 ) -> void:
+	_supply_tabs.hide()
 	_title.text = "Personal Bank"
 	_hint.text = "Click an inventory item to deposit one • click a bank item to withdraw one"
 	_hud.visible = true
@@ -68,23 +101,74 @@ func show_personal(
 	render_personal(items, capacity, next_expansion_cost, inventory_coin_quantity)
 
 
-func show_test_supply(chest_name: String, supplies: Array[Dictionary], force: bool = false) -> void:
+func show_test_supply(chest_id: String, chest_name: String, supplies: Array[Dictionary], force: bool = false) -> void:
 	_title.text = chest_name
-	_hint.text = "Click a supply to take its stack • supplies return when the server restarts"
+	_hint.text = "Click a supply to take its stack"
 	_hud.visible = true
 	_expand_button.visible = false
 	_deposit_buttons.visible = false
-	var signature := "%s:%s" % [chest_name, JSON.stringify(supplies)]
+	var signature := "%s:%s" % [chest_id, JSON.stringify(supplies)]
 	if not force and signature == _test_supply_signature:
 		return
+	var selected := "All"
+	if not force and _test_supply_signature.begins_with(chest_id + ":") and _supply_tabs.current_tab >= 0:
+		selected = _supply_tabs.get_tab_title(_supply_tabs.current_tab)
 	_test_supply_signature = signature
 	_clear_grid()
-	_summary.text = "%d test suppl%s remaining" % [
-		supplies.size(),
-		"y" if supplies.size() == 1 else "ies",
-	]
+	var categories: Array[String] = []
 	for supply: Dictionary in supplies:
-		_grid.add_child(_create_supply_slot(supply))
+		var category := _supply_category(chest_id, str(supply.get("item_id", "")))
+		if category not in categories:
+			categories.append(category)
+		var slot := _create_supply_slot(supply)
+		slot.set_meta("category", category)
+		_grid.add_child(slot)
+	categories.sort()
+	_supply_tabs.set_block_signals(true)
+	_supply_tabs.clear_tabs()
+	_supply_tabs.add_tab("All")
+	for category: String in categories:
+		_supply_tabs.add_tab(category)
+	_supply_tabs.current_tab = categories.find(selected) + 1
+	_supply_tabs.visible = categories.size() > 1
+	_supply_tabs.set_block_signals(false)
+	_filter_supply_grid(_supply_tabs.current_tab, force or selected != _supply_tabs.get_tab_title(_supply_tabs.current_tab))
+
+
+func _supply_category(chest_id: String, item_id: String) -> String:
+	if chest_id in COMBAT_CHESTS:
+		if IconCatalog.WEAPONS.has(item_id) or item_id == "iron_dirk":
+			return "Weapons"
+		match str(_armour_slots.get(item_id, "")):
+			"neck": return "Amulets"
+			"cape": return "Capes"
+			"left_hand": return "Offhands"
+			"head", "body", "hands", "legs", "feet": return "Armour"
+		if item_id.ends_with("_rune") or item_id == "runestone":
+			return "Runes"
+		if item_id.ends_with("_bolt") or item_id.ends_with("_arrow"):
+			return "Ammo"
+		if item_id in ["standard_spellbook", "skin_bible", "holy_book", "clerics_tome"]:
+			return "Spellbooks"
+	var filters: Dictionary = SUPPLY_FILTERS.get(chest_id, {})
+	for category: String in filters:
+		for pattern: String in filters[category]:
+			if item_id.match(pattern):
+				return category
+	return "Other"
+
+
+func _filter_supply_grid(tab: int, reset_scroll: bool = true) -> void:
+	var category := _supply_tabs.get_tab_title(tab)
+	var count := 0
+	for slot: Control in _grid.get_children():
+		slot.visible = tab == 0 or slot.get_meta("category") == category
+		if slot.visible:
+			count += 1
+	_summary.text = "%d supplies" % count if count != 1 else "1 supply"
+	var scroll := _grid.get_parent() as ScrollContainer
+	if reset_scroll and scroll != null:
+		scroll.scroll_vertical = 0
 
 
 func render_personal(
@@ -135,8 +219,6 @@ func _update_expansion_button(next_expansion_cost: int, available_coins: int) ->
 func _create_slot(slot: int, item: Dictionary) -> Button:
 	var slot_button: Variant = INVENTORY_SLOT_SCRIPT.new()
 	_style_chest_slot(slot_button)
-	slot_button.custom_minimum_size = Vector2(112, 86)
-	slot_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slot_button.focus_mode = Control.FOCUS_NONE
 	slot_button.text = ""
 	if item.is_empty():
@@ -170,8 +252,6 @@ func _create_supply_slot(supply: Dictionary) -> Button:
 	var quantity: int = int(supply.get("quantity", 1))
 	var slot_button: Variant = INVENTORY_SLOT_SCRIPT.new()
 	_style_chest_slot(slot_button)
-	slot_button.custom_minimum_size = Vector2(112, 86)
-	slot_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slot_button.focus_mode = Control.FOCUS_NONE
 	slot_button.text = ""
 	slot_button.configure(0, true, true)
@@ -184,6 +264,8 @@ func _create_supply_slot(supply: Dictionary) -> Button:
 
 
 func _style_chest_slot(slot_button: Button) -> void:
+	slot_button.custom_minimum_size = Vector2(72, 64)
+	slot_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var empty := StyleBoxEmpty.new()
 	for state: String in ["normal", "focus", "disabled"]:
 		slot_button.add_theme_stylebox_override(state, empty)
